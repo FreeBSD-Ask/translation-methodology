@@ -1,11 +1,12 @@
 # 学术翻译方法论（Agent Skill）
 
-一套可迁移的学术文本中文翻译方法论，按 [Agent Skills](https://agentskills.io/specification) 开放规范组织为可直接加载的 skill。面向学术论文、专著章节、百科词条、研究报告与课程材料；源格式支持 PDF（含扫描件）、AsciiDoc、PO/gettext 等；交付中文 Markdown。
+一套可迁移的学术文本翻译方法论（源语 X → 目标语 Y 可参数化），按 [Agent Skills](https://agentskills.io/specification) 开放规范组织为可直接加载的 skill。面向学术论文、专著章节、百科词条、研究报告与课程材料；源格式支持 PDF（含扫描件）、AsciiDoc、PO/gettext 等；默认交付中文 Markdown，并提供中译英与其他语言对的判据。
 
 ## 这是什么
 
 * **完整流程**：P0 立项到 P10 维护，含入口、出口与回退判据。
-* **可执行标准**：语体、语法、术语、专名、引文、标点数字、Markdown 交付。
+* **可执行标准**：语体、语法、去欧化汉语十六轴（D-1…D-16）、多语互译与中译英、术语、专名、引文、标点数字、Markdown 交付。
+* **LLM 初译工程**：JSONL 分治账本、反思三段（忠实初译／语言优化／回译核对）、哈希绑定与守恒校验。
 * **质量体系**：ISO 5060／MQM 七维错误分类、Critical／Major／Minor、加权密度阈值。
 * **源格式保真**：PDF、AsciiDoc、PO 的检查、转换与校验。
 * **可填写模板**：翻译简报、术语条目、审校报告、评分卡、缺陷日志、签收单、任务书、四件套。
@@ -81,7 +82,7 @@ python scripts/check_output.py output/your-file.md
 
 ## 版本与许可
 
-* 版本：2.0.0（2026-12-11）。变更见 [CHANGELOG.md](CHANGELOG.md)。
+* 版本：2.1.0（2026-12-28）。变更见 [CHANGELOG.md](CHANGELOG.md)。
 * 许可：BSD-2-Clause，全文见 [LICENSE](LICENSE)。
 * 引用标准不复制标准原文；标准版本与检索日见 [references/09-appendix/02-standards-register.md](references/09-appendix/02-standards-register.md)。
 * 贡献与行为准则随宿主仓库：[CONTRIBUTING.md](https://github.com/taophilosophy/SEP-CN/blob/main/CONTRIBUTING.md)、[CODE_OF_CONDUCT.md](https://github.com/taophilosophy/SEP-CN/blob/main/CODE_OF_CONDUCT.md)。

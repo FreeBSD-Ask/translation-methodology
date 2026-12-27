@@ -1,6 +1,6 @@
 # 学术翻译方法论
 
-**版本**：2.0.0｜**状态**：稳定参考基线（Agent Skill 形态）｜**日期**：2026-12-11｜**许可**：BSD-2-Clause；引用标准不复制标准原文
+**版本**：2.1.0｜**状态**：稳定参考基线（Agent Skill 形态）｜**日期**：2026-12-28｜**许可**：BSD-2-Clause；引用标准不复制标准原文
 
 本方法论是一套**可迁移的学术文档翻译方法论**：把 SEP-CN 项目在实践中形成的翻译哲学、流程、规范、质量监测与工程纪律，提炼为不依赖具体项目的参考基线。它面向的典型任务是：源文件为 PDF、AsciiDoc、PO/gettext 或其他结构化文本，最终交付中文 Markdown；文本类型为学术论文、专著章节、百科全书词条、研究报告与学术出版配套材料。
 
@@ -22,14 +22,14 @@
 
 ### 2.1 适用
 
-* 学术文本的**中文翻译**，包括论文、专著章节、百科词条、会议论文、研究报告、课程材料。
+* 学术文本的翻译，包括论文、专著章节、百科词条、会议论文、研究报告、课程材料；默认目标语言为现代汉语学术书面语，其他目标语言（含中译英、日／德／法／俄／阿等）见 [04-standards/08-target-language-and-chinglish.md](04-standards/08-target-language-and-chinglish.md)。
 * 源格式为 PDF（含扫描件）、AsciiDoc、PO/gettext、DOCX、HTML、EPUB、LaTeX 等。
 * 交付格式为中文 Markdown（CommonMark＋必要的 GFM 扩展），可进一步进入 GitBook、Zola、MkDocs、Pandoc 等发布链。
 * 单人或小团队项目，也适用于需要留下审计证据的机构项目。
 
 ### 2.2 非目标
 
-* 不提供具体语种对的逐词对照表；术语与文体规则以目标语言（默认现代汉语）为准。
+* 不提供具体语种对的逐词对照表；术语与文体规则以目标语言（默认现代汉语）为准，其他语言对只给类型学高风险清单与验收要点。
 * 不替代出版机构的编校制度、法律审读、版权审查与学科专家审稿。
 * 不认证任何组织“符合 ISO 17100／ISO 5060”。本方法论只做**条款级对标**，不作认证声明。
 * 不规定具体商业工具；工具是可替换手段，判据与证据才是目标。
@@ -54,7 +54,7 @@
 | `references/01-principles/` | 翻译哲学、指导原则、伦理与学术诚信 | 所有人，尤其项目负责人 | 解释 |
 | `references/02-project/` | 项目规格、角色、能力、风险 | 项目经理、项目负责人 | 操作／参考 |
 | `references/03-process/` | 端到端流程、接稿、准备、初译、审校、质评、定稿与维护 | 译者、审校者、项目经理 | 操作 |
-| `references/04-standards/` | 中文学术语体、语法句法、术语、人名、引文、标点数字、Markdown | 译者、审校者、编辑 | 参考 |
+| `references/04-standards/` | 中文学术语体、语法句法、去欧化十六轴、多语互译、术语、人名、引文、标点数字、Markdown | 译者、审校者、编辑 | 参考 |
 | `references/05-source-formats/` | 源格式保真总则与 PDF／AsciiDoc／PO 专章 | 译者、工程师 | 参考／操作 |
 | `references/06-quality/` | 质量模型、错误分类、度量阈值、一致性、稳定性、完备性 | 审校者、QA、项目经理 | 参考／操作 |
 | `references/07-tooling/` | 工具链、AI／机器翻译、检查与门禁 | 工程师、译者 | 操作／参考 |
@@ -103,6 +103,8 @@
 * [04-standards/04-citations-references-notes.md](04-standards/04-citations-references-notes.md)：引文、参考文献、脚注与译注。
 * [04-standards/05-punctuation-numbers-units.md](04-standards/05-punctuation-numbers-units.md)：标点、数字、计量、中西文混排。
 * [04-standards/06-markdown-output.md](04-standards/06-markdown-output.md)：中文 Markdown 交付规范。
+* [04-standards/07-deeuropeanization-axis.md](04-standards/07-deeuropeanization-axis.md)：去欧化汉语 D-1…D-16 十六轴判据、例证、核对单、提示词接入与试金石治理。
+* [04-standards/08-target-language-and-chinglish.md](04-standards/08-target-language-and-chinglish.md)：目标语言参数化、中译英去中式英语清单、日／德／法／俄／阿等语言对要点、转写与混语检查。
 
 **源格式**
 
@@ -137,6 +139,8 @@
 * [../assets/templates/06-delivery-signoff.md](../assets/templates/06-delivery-signoff.md)：交付签收与完成报告。
 * [../assets/templates/07-task-book.md](../assets/templates/07-task-book.md)：可执行任务书（范围、角色、里程碑、验收、进度标记）。
 * [../assets/templates/08-four-piece-set.md](../assets/templates/08-four-piece-set.md)：四件套合并填报表（源审计、术语风格、审校 QA、签收）。
+* [../assets/templates/09-deeuropeanization-checklist.md](../assets/templates/09-deeuropeanization-checklist.md)：去欧化 D-1…D-16 逐轴核对单（verdict／reviewer／evidence 与试金石记录）。
+* [../assets/templates/10-llm-jsonl-ledger.md](../assets/templates/10-llm-jsonl-ledger.md)：LLM 初译 JSONL 分治账本字段、守恒校验与提示词装配要求。
 
 **附录**
 
@@ -200,7 +204,7 @@
 * **次版本**：新增章节、模板字段或指标，向后兼容。
 * **修订号**：文字澄清、链接修复、判例补充，不改变要求。
 
-变更记录见 skill 根目录的 [CHANGELOG.md](../CHANGELOG.md)；本文件不再复制变更表，避免两处漂移。当前版本为 2.0.0（2026-12-11），主要变更：重构为 Agent Skills 开放规范形态，分册移入 `references/`，模板移入 `assets/templates/`，内容不删减。
+变更记录见 skill 根目录的 [CHANGELOG.md](../CHANGELOG.md)；本文件不再复制变更表，避免两处漂移。当前版本为 2.1.0（2026-12-28），主要变更：新增去欧化十六轴专章与核对单模板、目标语言参数化与中译英／多语互译专章、LLM 初译 JSONL 分治账本模板，SKILL 路由与描述同步扩展。
 
 变更控制遵循 `00-guide/02-normative-hierarchy.md`：影响要求的修改应留下决策记录；仅文字修订可直接提交，但须在提交信息中说明。
 

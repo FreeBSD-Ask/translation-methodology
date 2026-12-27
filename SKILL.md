@@ -1,19 +1,21 @@
 ---
 name: translation-methodology
-description: "学术文本中文翻译方法论：覆盖立项、源审计、术语与风格准备、初译、双语修订、审阅、质量评估、交付与维护全流程，附 ISO 17100／ISO 5060 条款级对标、七维错误分类与放行阈值、PDF／AsciiDoc／PO 处理规范、可填写模板与检查清单。当用户要翻译学术论文、专著章节、百科词条、研究报告或课程材料，或要审校、评估、改进既有译文，或要制定翻译项目规格、术语表、质量门槛时使用；即使用户没有明确说“方法论”，只要任务涉及学术翻译的质量、流程、术语一致性、源文保真或交付验收，也应加载本技能。Keywords: academic translation, translation quality assessment, terminology management, source fidelity, ISO 17100, ISO 5060."
+description: "学术文本翻译方法论（源语 X → 目标语 Y 可参数化）：覆盖立项、源审计、术语与风格准备、初译、双语修订、审阅、质量评估、交付与维护全流程，附 ISO 17100／ISO 5060 条款级对标、七维错误分类与放行阈值、PDF／AsciiDoc／PO 处理规范、去欧化汉语十六轴（D-1…D-16）、中译英与多语互译要点、LLM 初译 JSONL 分治账本、可填写模板与检查清单。当用户要翻译学术论文、专著章节、百科词条、研究报告或课程材料，或要审校、评估、改进既有译文，或要制定翻译项目规格、术语表、质量门槛时使用；即使用户没有明确说“方法论”，只要任务涉及学术翻译的质量、流程、术语一致性、源文保真、去欧化或交付验收，也应加载本技能。Keywords: academic translation, translation quality assessment, terminology management, source fidelity, de-Europeanization, Chinese-English translation, ISO 17100, ISO 5060."
 license: BSD-2-Clause
 compatibility: "无需网络或第三方运行时；自带校验脚本需 Python 3.8+，官方 skills-ref 校验器需 Python 3.11+。"
 metadata:
-  version: "2.0.0"
+  version: "2.1.0"
   author: "SEP-CN"
-  updated: "2026-12-11"
+  updated: "2026-12-28"
   status: "reference"
-  standards: "ISO 17100:2015; ISO 5060:2024; ISO 11669:2024"
+  standards: "ISO 17100:2015; ISO 5060:2024; ISO 11669:2024; ISO 18587:2017; ISO 30042:2019"
 ---
 
 # 学术翻译方法论
 
 本技能是一套可迁移的学术文本中文翻译方法论，提炼自《斯坦福哲学百科全书》中译项目（SEP-CN）的长期实践。它覆盖从立项、源审计、术语与风格准备，到初译、双语修订、审阅、质量评估、交付与维护的完整流程，并提供可直接填写的模板与检查清单。
+
+方法论以**目标语言参数化**组织：默认目标是现代汉语学术书面语（去欧化十六轴见 [去欧化汉语专章](references/04-standards/07-deeuropeanization-axis.md)）；中译英与其他语言对的判据见 [目标语言参数化与多语互译](references/04-standards/08-target-language-and-chinglish.md)。
 
 **定位**：参考基线，不是约束性规则。把本方法论采纳进具体项目时，应把采纳范围、裁剪项与偏离写入该项目的翻译简报；只有写入项目文件的部分才对项目成员具有约束力。与项目自身规则冲突时，以项目规则为准。
 
@@ -21,7 +23,10 @@ metadata:
 
 在以下任一情形加载本技能：
 
-* 翻译学术论文、专著章节、百科词条、会议论文、研究报告或课程材料，目标语言为中文，交付 Markdown。
+* 翻译学术论文、专著章节、百科词条、会议论文、研究报告或课程材料，目标语言为中文（或其他语言，见 [多语专章](references/04-standards/08-target-language-and-chinglish.md)），交付 Markdown。
+* 去欧化汉语审校：按 D-1…D-16 十六轴逐轴核对并留下结构化证据（[去欧化专章](references/04-standards/07-deeuropeanization-axis.md)、[核对单模板](assets/templates/09-deeuropeanization-checklist.md)）。
+* 中译英、多语互译与混语拼写检查（[多语专章](references/04-standards/08-target-language-and-chinglish.md)）。
+* LLM 辅助初译的段落账本、反思两步／三段与守恒校验（[JSONL 账本模板](assets/templates/10-llm-jsonl-ledger.md)）。
 * 审校、修订、评估或改进既有中文译文，需要错误分类、抽样、评分或放行判据。
 * 制定翻译项目规格：读者、用途、范围、质量等级、角色、验收判据、风险。
 * 处理 PDF（含扫描件）、AsciiDoc、PO/gettext 等源格式的保真与转换。
@@ -74,7 +79,10 @@ metadata:
 | AsciiDoc 处理 | [AsciiDoc 专章](references/05-source-formats/02-asciidoc.md) | [源格式总则](references/05-source-formats/00-general-and-fidelity.md) |
 | PO／gettext 处理 | [PO 专章](references/05-source-formats/03-po-gettext.md) | [源格式总则](references/05-source-formats/00-general-and-fidelity.md) |
 | 术语提取、查证、登记与一致性 | [术语治理](references/04-standards/02-terminology.md) | [术语条目模板](assets/templates/01-terminology-record.md)、[一致性控制](references/06-quality/03-consistency-control.md) |
-| 语体、语法、反欧化 | [语体总则](references/04-standards/00-register.md) | [语法与句法](references/04-standards/01-grammar-and-syntax.md) |
+| 语体、语法、反欧化 | [语体总则](references/04-standards/00-register.md) | [语法与句法](references/04-standards/01-grammar-and-syntax.md)、[去欧化十六轴](references/04-standards/07-deeuropeanization-axis.md) |
+| 去欧化逐轴核对与误报治理 | [去欧化十六轴](references/04-standards/07-deeuropeanization-axis.md) | [核对单模板](assets/templates/09-deeuropeanization-checklist.md)、[检查与门禁](references/07-tooling/02-checks-and-gates.md) |
+| 中译英、多语互译、混语拼写检查 | [目标语言参数化与多语互译](references/04-standards/08-target-language-and-chinglish.md) | [专名与转写](references/04-standards/03-names-and-proper-nouns.md)、[标点数字规范](references/04-standards/05-punctuation-numbers-units.md) |
+| LLM 初译账本、反思两步与守恒校验 | [JSONL 账本模板](assets/templates/10-llm-jsonl-ledger.md) | [AI 与机器翻译](references/07-tooling/01-ai-and-machine-translation.md)、[初译与自检](references/03-process/03-drafting.md) |
 | 人名、地名、著作名 | [专名规范](references/04-standards/03-names-and-proper-nouns.md) | [术语治理](references/04-standards/02-terminology.md) |
 | 引文、参考文献、脚注、译注 | [引文规范](references/04-standards/04-citations-references-notes.md) | [学术诚信](references/01-principles/02-ethics-and-integrity.md) |
 | 标点、数字、计量、中西文混排 | [标点数字规范](references/04-standards/05-punctuation-numbers-units.md) | [Markdown 交付](references/04-standards/06-markdown-output.md) |
@@ -148,6 +156,8 @@ P0 立项 → P1 源获取与源审计 → P2 准备 → P3 初译 → P4 自检
 | [交付签收](assets/templates/06-delivery-signoff.md) | 放行签收与完成报告 |
 | [任务书](assets/templates/07-task-book.md) | 范围、里程碑、角色、验收、进度标记 |
 | [四件套填报表](assets/templates/08-four-piece-set.md) | 源审计、术语风格、审校 QA、签收合并填报 |
+| [去欧化核对单](assets/templates/09-deeuropeanization-checklist.md) | D-1…D-16 逐轴 verdict、reviewer、evidence 与试金石记录 |
+| [JSONL 分治账本](assets/templates/10-llm-jsonl-ledger.md) | LLM 初译段落账本字段、守恒校验与提示词装配要求 |
 
 ## 目录地图
 
@@ -157,7 +167,7 @@ P0 立项 → P1 源获取与源审计 → P2 准备 → P3 初译 → P4 自检
 | `references/01-principles/` | 翻译哲学、十二项指导原则、伦理与学术诚信 |
 | `references/02-project/` | 项目规格、角色、能力、风险 |
 | `references/03-process/` | P0–P10 端到端流程与各阶段作业 |
-| `references/04-standards/` | 语体、语法、术语、专名、引文、标点数字、Markdown |
+| `references/04-standards/` | 语体、语法、去欧化十六轴、多语互译、术语、专名、引文、标点数字、Markdown |
 | `references/05-source-formats/` | 保真总则与 PDF／AsciiDoc／PO 专章 |
 | `references/06-quality/` | 质量模型、错误分类、阈值、一致性、稳定性、完备性 |
 | `references/07-tooling/` | 工具链、AI／机器翻译、检查与门禁 |
@@ -180,7 +190,7 @@ P0 立项 → P1 源获取与源审计 → P2 准备 → P3 初译 → P4 自检
 
 ## 版本与维护
 
-* 版本：2.0.0（Agent Skill 形态；2026-12-11）。
+* 版本：2.1.0（Agent Skill 形态；2026-12-28）。
 * 变更记录：[CHANGELOG.md](CHANGELOG.md)。
 * 许可：BSD-2-Clause，全文见 [LICENSE](LICENSE)。
 * 规范：符合 [Agent Skills 规范](https://agentskills.io/specification) 的目录与 frontmatter 要求；官方校验在父目录运行 `uvx --from skills-ref agentskills validate translation-methodology`，技能自带校验运行 `python scripts/validate_skill.py`，交付物检查运行 `python scripts/check_output.py <文件>`。
