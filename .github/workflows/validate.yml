@@ -16,10 +16,12 @@ jobs:
   validate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      PYTHONDONTWRITEBYTECODE: "1"
     strategy:
       fail-fast: false
       matrix:
-        python-version: ["3.8", "3.12", "3.13"]
+        python-version: ["3.11", "3.12", "3.14", "3.15"]
     steps:
       - name: Checkout
         uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262  # v4
@@ -32,13 +34,16 @@ jobs:
           python-version: ${{ matrix.python-version }}
 
       - name: 自带只读校验
-        run: python scripts/validate_skill.py --strict --audit
+        run: python -B scripts/validate_skill.py --strict --audit
 
       - name: 交付物样例检查
-        run: python scripts/check_output.py --strict tests/fixtures/valid-output.md
+        run: python -B scripts/check_output.py --strict --no-lexicon tests/fixtures/valid-output.md
+
+      - name: 文档自检（技能自身交付物规范）
+        run: python -B scripts/check_output.py --strict --dir . --exclude .git --exclude .github --exclude .mimosa
 
       - name: 脚本回归测试
-        run: python -m unittest discover -s tests -v
+        run: python -B -m unittest discover -s tests -v
 
   official:
     runs-on: ubuntu-latest

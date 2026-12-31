@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-TOOL_VERSION = "3.0.0"
+TOOL_VERSION = "3.1.0"
 SCHEMA = "translation-methodology/validate/v1"
 
 # 只跳过 VCS 目录；运行态/缓存目录必须进入卫生检查，否则永远无法报错。
@@ -69,9 +69,8 @@ DANGEROUS_MD_RES = [
 ]
 # 脚本只允许标准库中与只读校验相关的模块；新增模块须先审阅安全边界。
 ALLOWED_IMPORTS = {
-    "__future__", "argparse", "ast", "collections", "dataclasses", "datetime",
-    "fnmatch", "hashlib", "io", "itertools", "json", "os", "pathlib", "re",
-    "string", "sys", "textwrap", "typing", "unicodedata", "urllib.parse",
+    "__future__", "argparse", "ast", "collections", "fnmatch", "hashlib",
+    "io", "json", "os", "pathlib", "re", "sys", "urllib.parse",
 }
 FORBIDDEN_CALLS = {
     "eval", "exec", "compile", "__import__",
@@ -80,8 +79,16 @@ FORBIDDEN_CALLS = {
     "os.chmod", "os.chown", "os.fork", "os.execv", "os.execl",
     "shutil.rmtree", "shutil.copy", "shutil.copy2", "shutil.move",
     "subprocess.run", "subprocess.call", "subprocess.Popen", "subprocess.check_output",
+    "io.open", "os.open", "os.write", "os.fdopen", "os.symlink", "os.link",
+    "os.truncate", "os.mknod", "os.system", "os.popen", "os.execv", "os.execl",
+    "os.fork", "os.remove", "os.unlink", "os.rename", "os.replace",
 }
-PATH_WRITE_METHODS = {"write_text", "write_bytes", "mkdir", "touch", "unlink", "rmdir", "rename", "replace"}
+DANGEROUS_FROM_OS = {
+    "system", "popen", "remove", "unlink", "rename", "replace", "mkdir", "makedirs",
+    "chmod", "chown", "fork", "execv", "execl", "symlink", "link", "truncate", "open",
+    "write", "fdopen",
+}
+PATH_WRITE_METHODS = {"write_text", "write_bytes", "mkdir", "touch", "unlink", "rmdir", "rename"}
 WRITE_MODE_RE = re.compile(r"[wax+]")
 
 
@@ -396,6 +403,24 @@ def check_versions(root, report, fm):
     if m and m.group(1) != version:
         report.error("E_VERSION_MISMATCH", "version", skill,
                      "正文版本 %s 与 metadata.version %s 不一致" % (m.group(1), version))
+    citation = root / "CITATION.cff"
+    if citation.is_file():
+        ctext = read_text(citation)
+        cm = re.search(r"^version:\s*[\"']?(\d+\.\d+\.\d+)", ctext, re.M)
+        if cm and cm.group(1) != version:
+            report.error("E_VERSION_MISMATCH", "version", citation,
+                         "CITATION.cff 版本 %s 与 metadata.version %s 不一致" % (cm.group(1), version))
+        dm = re.search(r"^date-released:\s*[\"']?(\d{4}-\d{2}-\d{2})", ctext, re.M)
+        if dm and fm.get("metadata.updated") and dm.group(1) != fm["metadata.updated"]:
+            report.warn("W_VERSION_DATE", "version", citation,
+                        "CITATION.cff date-released %s 与 metadata.updated %s 不一致" % (dm.group(1), fm["metadata.updated"]))
+    scripts_dir = root / "scripts"
+    if scripts_dir.is_dir():
+        for sp in sorted(scripts_dir.glob("*.py")):
+            tm = re.search(r'^TOOL_VERSION\s*=\s*"(\d+\.\d+\.\d+)"', read_text(sp), re.M)
+            if tm and tm.group(1) != version:
+                report.error("E_VERSION_MISMATCH", "version", sp,
+                             "%s 的 TOOL_VERSION %s 与 metadata.version %s 不一致" % (sp.name, tm.group(1), version))
 
 
 def check_budget(root, report):
@@ -415,7 +440,8 @@ def check_secrets(root, report):
             continue
         try:
             text = read_text(path)
-        except (UnicodeDecodeError, OSError, ValueError):
+        except (UnicodeDecodeError, OSError, ValueError) as exc:
+            report.error("E_FILE_UNREADABLE", "secret", path, "文件无法读取：%s" % exc)
             continue
         for lineno, line in enumerate(text.splitlines(), 1):
             for label, pattern in SECRET_RES:
@@ -463,16 +489,21 @@ def check_scripts(root, report):
                         report.error("E_SCRIPT_IMPORT", "script", path,
                                      "未在只读白名单内的导入：%s（第 %d 行）" % (alias.name, getattr(node, "lineno", 0)))
             elif isinstance(node, ast.ImportFrom):
-                top = (node.module or "").split(".")[0]
-                if top not in ALLOWED_IMPORTS:
+                module = node.module or ""
+                if module not in ALLOWED_IMPORTS and module.split(".")[0] not in ALLOWED_IMPORTS:
                     report.error("E_SCRIPT_IMPORT", "script", path,
                                  "未在只读白名单内的导入：%s（第 %d 行）" % (node.module, getattr(node, "lineno", 0)))
+                if module == "os":
+                    for alias in node.names:
+                        if alias.name in DANGEROUS_FROM_OS:
+                            report.error("E_SCRIPT_CALL", "script", path,
+                                         "禁止的调用：from os import %s（第 %d 行）" % (alias.name, getattr(node, "lineno", 0)))
             elif isinstance(node, ast.Call):
                 name = _call_name(node)
                 if name in FORBIDDEN_CALLS:
                     report.error("E_SCRIPT_CALL", "script", path,
                                  "禁止的调用：%s（第 %d 行）" % (name, getattr(node, "lineno", 0)))
-                if name == "open":
+                if name == "open" or name.endswith(".open"):
                     mode = None
                     if len(node.args) >= 2 and isinstance(node.args[1], ast.Constant):
                         mode = node.args[1].value
@@ -482,7 +513,11 @@ def check_scripts(root, report):
                     if isinstance(mode, str) and WRITE_MODE_RE.search(mode):
                         report.error("E_SCRIPT_WRITE", "script", path,
                                      "脚本只读；发现写入模式 open(..., %r)" % mode)
-                if isinstance(node.func, ast.Attribute) and node.func.attr in PATH_WRITE_METHODS:
+                # Path.replace(target) 只带 1 个位置参数；str.replace(old, new) 至少 2 个，据此区分。
+                if isinstance(node.func, ast.Attribute) and node.func.attr == "replace" and len(node.args) == 1 and not node.keywords:
+                    report.error("E_SCRIPT_WRITE", "script", path,
+                                 "脚本只读；发现写盘调用：%s" % name)
+                if isinstance(node.func, ast.Attribute) and node.func.attr in PATH_WRITE_METHODS and node.func.attr != "open":
                     report.error("E_SCRIPT_WRITE", "script", path,
                                  "脚本只读；发现写盘调用：%s" % name)
 
