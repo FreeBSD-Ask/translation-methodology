@@ -178,5 +178,25 @@ class CheckOutputTest(unittest.TestCase):
         self.assertEqual(code, 2)
 
 
+    def test_yige_metric_and_rule_field(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = w(Path(d) / "a.md", "# T\n\n这是一个例子。\n\n「直角」。\n")
+            code, out = self.run_cli("--no-lexicon", "--json", str(p))
+            self.assertEqual(code, 1)
+            data = json.loads(out)
+            self.assertGreaterEqual(data["data"]["files"][0]["metrics"]["yige"], 1)
+            self.assertIn("punct.quote.curly", [x.get("rule") for x in data["errors"]])
+
+    def test_dash_density_default_threshold_is_info_only(self):
+        with tempfile.TemporaryDirectory() as d:
+            para = "天地玄黄宇宙洪荒——日月盈昃辰宿列张——寒来暑往秋收冬藏——闰余成岁律吕调阳——云腾致雨露结为霜。"
+            p = w(Path(d) / "a.md", "# T\n\n" + para + "\n")
+            code, out = self.run_cli("--no-lexicon", "--json", str(p))
+            self.assertEqual(code, 0, out)
+            data = json.loads(out)
+            hits = [x for x in data["infos"] if x["code"] == "I_THRESHOLD"]
+            self.assertTrue(any(x.get("rule") == "punct.dash.density" for x in hits), data["infos"])
+
+
 if __name__ == "__main__":
     unittest.main()

@@ -125,5 +125,22 @@ class ValidateSkillTest(unittest.TestCase):
             self.assertIn("WARN-W_MD_TRAILING_SPACE", out)
 
 
+    def test_rule_registry_sync_error(self):
+        with tempfile.TemporaryDirectory() as d:
+            base = make_skill(d)
+            (base / "assets" / "rules").mkdir(parents=True)
+            reg = {"schema": "rule-registry/v1", "mode_values": ["hard"], "level_values": ["error"],
+                   "rules": [{"id": "demo.rule", "family": "demo", "title": "演示", "mode": "hard",
+                              "level": "error", "codes": [], "metric": "", "lexicon": [], "threshold": None,
+                              "axis": "", "error_dim": "", "source": "demo", "chapter": "demo"}]}
+            import json
+            w(base / "assets" / "rules" / "rule-registry.json", json.dumps(reg, ensure_ascii=False))
+            (base / "references" / "09-appendix").mkdir(exist_ok=True)
+            w(base / "references" / "09-appendix" / "07-rule-registry.md", "# R\n")
+            code, out = self.run_cli("--root", str(base))
+            self.assertEqual(code, 1)
+            self.assertIn("E_RULE_REGISTRY_SYNC", out)
+
+
 if __name__ == "__main__":
     unittest.main()

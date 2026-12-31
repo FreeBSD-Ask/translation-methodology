@@ -30,7 +30,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
 
-TOOL_VERSION = "3.1.0"
+TOOL_VERSION = "3.2.0"
 SCHEMA = "translation-methodology/check-output/v2"
 TOOL = "translation-methodology/check_output"
 
@@ -41,6 +41,9 @@ EXIT_DATA_ERROR = 3
 
 SKILL_ROOT = Path(__file__).resolve().parent.parent
 BUILTIN_LEXICONS = ("assets/lexicon/ai-flavor-zh.tsv", "assets/lexicon/deeuro-patterns-zh.tsv")
+RULE_REGISTRY = "assets/rules/rule-registry.json"
+CODE_RULE = {}
+METRIC_RULE = {}
 
 HAN = r"\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
 HAN_RE = re.compile("[" + HAN + "]")
@@ -125,24 +128,25 @@ class Report:
         self.infos = []
         self.input_error = False
 
-    def _add(self, bucket, level, code, kind, path, message, line):
+    def _add(self, bucket, level, code, kind, path, message, line, rule=None):
         bucket.append({
             "level": level,
             "code": code,
+            "rule": rule if rule is not None else CODE_RULE.get(code, ""),
             "kind": kind,
             "message": message,
             "path": str(path) if path is not None else "",
             "line": line,
         })
 
-    def error(self, code, kind, path, message, line=None):
-        self._add(self.errors, "error", code, kind, path, message, line)
+    def error(self, code, kind, path, message, line=None, rule=None):
+        self._add(self.errors, "error", code, kind, path, message, line, rule)
 
-    def warn(self, code, kind, path, message, line=None):
-        self._add(self.warnings, "warn", code, kind, path, message, line)
+    def warn(self, code, kind, path, message, line=None, rule=None):
+        self._add(self.warnings, "warn", code, kind, path, message, line, rule)
 
-    def info(self, code, kind, path, message, line=None):
-        self._add(self.infos, "info", code, kind, path, message, line)
+    def info(self, code, kind, path, message, line=None, rule=None):
+        self._add(self.infos, "info", code, kind, path, message, line, rule)
 
     def promote_warnings(self):
         for item in self.warnings:
@@ -844,6 +848,7 @@ def check_sentences(ctx, metrics, report):
             if sent.count("的") >= 6 or DE_CHAIN_RE.search(sent):
                 metrics["de_chain"] += 1
         metrics["dash"] += vis.count("\u2014\u2014")
+        metrics["yige"] += vis.count("一个")
         metrics["bei"] += vis.count("被")
         metrics["weak_verb"] += len(WEAK_VERB_RE.findall(vis))
         metrics["adversative"] += len(ADVERSATIVE_RE.findall(vis))
@@ -915,7 +920,8 @@ def check_lexicon(ctx, lexicon, metrics, report):
 
 def new_metrics():
     return {"units": 0, "dash": 0, "bei": 0, "weak_verb": 0, "adversative": 0, "de_chain": 0,
-            "sentences": 0, "long_sentences": 0, "ai_hits": 0, "cjk_latin_adjacent": 0, "pattern_hits": {}}
+            "sentences": 0, "long_sentences": 0, "ai_hits": 0, "cjk_latin_adjacent": 0,
+            "yige": 0, "pattern_hits": {}}
 
 
 def compute_density(metrics):
@@ -924,6 +930,8 @@ def compute_density(metrics):
         "units": metrics["units"],
         "dash": metrics["dash"],
         "dash_per_1000": round(metrics["dash"] * 1000 / units, 3),
+        "yige": metrics["yige"],
+        "yige_per_1000": round(metrics["yige"] * 1000 / units, 3),
         "bei_per_1000": round(metrics["bei"] * 1000 / units, 3),
         "weak_verb_per_1000": round(metrics["weak_verb"] * 1000 / units, 3),
         "adversative_per_1000": round(metrics["adversative"] * 1000 / units, 3),
@@ -944,7 +952,7 @@ def apply_thresholds(path, density, thresholds, report):
     for key, limit in thresholds.items():
         value = density.get(key)
         if isinstance(value, (int, float)) and isinstance(limit, (int, float)) and not isinstance(value, bool) and value > limit:
-            report.info("I_THRESHOLD", "metric", path, "指标 %s 为 %s，超过项目阈值 %s" % (key, value, limit))
+            report.info("I_THRESHOLD", "metric", path, "指标 %s 为 %s，超过复核线 %s" % (key, value, limit), rule=METRIC_RULE.get(key, ""))
 
 
 def ratio_report(path, density, baseline_density, report):
@@ -1174,6 +1182,34 @@ def build_parser():
     return parser
 
 
+def load_registry(report):
+    """读取规则登记册：返回 (默认阈值 dict, code→rule 映射)；缺失时只提示。"""
+    path = SKILL_ROOT / RULE_REGISTRY
+    defaults = {}
+    code_map = {}
+    metric_map = {}
+    if not path.is_file():
+        report.info("I_REGISTRY_MISSING", "registry", path, "规则登记册不存在，跳过默认阈值与规则映射")
+        return defaults, code_map, metric_map
+    try:
+        data = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        report.error("E_REGISTRY_UNREADABLE", "registry", path, "规则登记册无法读取：%s" % exc)
+        return defaults, code_map, metric_map
+    for item in data.get("rules", []):
+        rid = item.get("id", "")
+        for code in item.get("codes", []):
+            if code not in code_map:
+                code_map[code] = rid
+        metric = item.get("metric") or ""
+        if metric:
+            metric_map.setdefault(metric, rid)
+            thr = item.get("threshold") or {}
+            if isinstance(thr, dict) and isinstance(thr.get("default"), (int, float)) and thr.get("unit") == "per_1000_N":
+                defaults[metric] = thr["default"]
+    return defaults, code_map, metric_map
+
+
 def main(argv=None):
     args = build_parser().parse_args(argv)
     if hasattr(sys.stdout, "reconfigure"):
@@ -1214,7 +1250,16 @@ def main(argv=None):
     lexicon.load_builtin(report, args.no_lexicon)
     for extra in args.lexicon:
         lexicon.load(extra, report, required=True)
-    thresholds = load_json_object(args.thresholds, "E_THRESHOLDS_UNREADABLE", report) if args.thresholds else None
+    reg_thresholds, code_map, metric_map = load_registry(report)
+    CODE_RULE.update(code_map)
+    METRIC_RULE.update(metric_map)
+    thresholds = dict(reg_thresholds)
+    if args.thresholds:
+        user_thresholds = load_json_object(args.thresholds, "E_THRESHOLDS_UNREADABLE", report)
+        if isinstance(user_thresholds, dict):
+            thresholds.update(user_thresholds)
+        elif user_thresholds is not None:
+            report.error("E_THRESHOLDS_UNREADABLE", "input", args.thresholds, "阈值文件须是 JSON 对象")
     terms = load_terms(args.terms, report) if args.terms else None
     sources = {}
     for item in args.source:

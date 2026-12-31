@@ -21,7 +21,7 @@ import re
 import sys
 from pathlib import Path
 
-TOOL_VERSION = "3.1.0"
+TOOL_VERSION = "3.2.0"
 SCHEMA = "translation-methodology/check-ledger/v1"
 TOOL = "translation-methodology/check_ledger"
 EXIT_OK, EXIT_VIOLATION, EXIT_INPUT_MISSING, EXIT_DATA_ERROR = 0, 1, 2, 3

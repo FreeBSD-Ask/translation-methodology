@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-TOOL_VERSION = "3.1.0"
+TOOL_VERSION = "3.2.0"
 SCHEMA = "translation-methodology/validate/v1"
 
 # 只跳过 VCS 目录；运行态/缓存目录必须进入卫生检查，否则永远无法报错。
@@ -585,6 +585,89 @@ def audit_md(root, report):
                                 "第 %d 行含%s：%s" % (lineno, label, line.strip()[:120]), lineno)
 
 
+
+
+def _rule_row(item):
+    parts = []
+    if item.get("codes"):
+        parts.append("、".join("`%s`" % c for c in item["codes"]))
+    if item.get("metric"):
+        parts.append("指标 `%s`" % item["metric"])
+    if item.get("lexicon"):
+        parts.append("词表 " + "、".join("`%s`" % l.split("/")[-1] for l in item["lexicon"]))
+    impl = "；".join(parts) if parts else "人审／语义"
+    thr = item.get("threshold")
+    if isinstance(thr, dict):
+        thr_text = "%s %s（%s）" % (thr.get("default"), thr.get("unit"), str(thr.get("basis", "")).split("；")[0])
+    else:
+        thr_text = "—"
+    return "| `%s` | %s | %s | %s | %s | %s | %s | %s | %s |" % (
+        item.get("id", ""), item.get("family", ""), str(item.get("title", "")).replace("|", "\\|"),
+        item.get("mode", ""), item.get("level", ""), impl.replace("|", "\\|"), thr_text.replace("|", "\\|"),
+        item.get("axis") or "—", str(item.get("source", "")).replace("|", "\\|"))
+
+
+def check_rule_registry(root, report):
+    reg_path = root / "assets" / "rules" / "rule-registry.json"
+    md_path = root / "references" / "09-appendix" / "07-rule-registry.md"
+    if not reg_path.is_file():
+        if md_path.is_file():
+            report.error("E_RULE_REGISTRY_MISSING", "registry", reg_path, "规则登记册 JSON 缺失")
+        return
+    try:
+        data = json.loads(read_text(reg_path))
+    except (OSError, ValueError, UnicodeDecodeError) as exc:
+        report.error("E_RULE_REGISTRY_PARSE", "registry", reg_path, "规则登记册无法解析：%s" % exc)
+        return
+    if data.get("schema") != "rule-registry/v1":
+        report.error("E_RULE_REGISTRY_SCHEMA", "registry", reg_path, "schema 须为 rule-registry/v1")
+    rules = data.get("rules")
+    if not isinstance(rules, list) or not rules:
+        report.error("E_RULE_REGISTRY_FIELD", "registry", reg_path, "rules 须为非空数组")
+        return
+    required = ("id", "family", "title", "mode", "level", "source", "chapter")
+    modes = set(data.get("mode_values", ["hard", "warn", "density", "semantic", "process"]))
+    levels = set(data.get("level_values", ["error", "warn", "info", "none"]))
+    seen = set()
+    codes = {}
+    for item in rules:
+        rid = item.get("id", "")
+        for key in required:
+            if not item.get(key):
+                report.error("E_RULE_REGISTRY_FIELD", "registry", reg_path, "规则 %s 缺少字段 %s" % (rid or "?", key))
+        if not rid or not re.fullmatch(r"[a-z0-9]+(?:[.-][a-z0-9]+)*", rid):
+            report.error("E_RULE_REGISTRY_ID", "registry", reg_path, "规则编号须为小写字母数字与连字符／点：%r" % rid)
+        if rid in seen:
+            report.error("E_RULE_REGISTRY_DUP", "registry", reg_path, "规则编号重复：%s" % rid)
+        seen.add(rid)
+        if item.get("mode") not in modes:
+            report.error("E_RULE_REGISTRY_FIELD", "registry", reg_path, "规则 %s 的 mode 无效：%r" % (rid, item.get("mode")))
+        if item.get("level") not in levels:
+            report.error("E_RULE_REGISTRY_FIELD", "registry", reg_path, "规则 %s 的 level 无效：%r" % (rid, item.get("level")))
+        thr = item.get("threshold")
+        if thr is not None and (not isinstance(thr, dict) or "default" not in thr or not thr.get("basis")):
+            report.error("E_RULE_REGISTRY_FIELD", "registry", reg_path, "规则 %s 的 threshold 须含 default 与 basis" % rid)
+        for code in item.get("codes", []):
+            if code in codes:
+                report.error("E_RULE_REGISTRY_DUP", "registry", reg_path, "诊断代码 %s 同时映射到 %s 与 %s" % (code, codes[code], rid))
+            codes[code] = rid
+    # 覆盖检查：scripts/check_output.py 中的诊断代码必须在登记册内
+    co = root / "scripts" / "check_output.py"
+    if co.is_file():
+        for code in sorted(set(re.findall(r'"((?:E|W|I)_[A-Z0-9_]+)"', read_text(co)))):
+            if code not in codes:
+                report.error("E_RULE_REGISTRY_COVERAGE", "registry", co, "诊断代码 %s 未在规则登记册中映射" % code)
+    # 派生表一致性
+    if not md_path.is_file():
+        report.error("E_RULE_REGISTRY_MISSING", "registry", md_path, "规则登记册派生 Markdown 缺失")
+        return
+    md = read_text(md_path)
+    md_set = set(line.strip() for line in md.splitlines())
+    for item in rules:
+        if _rule_row(item) not in md_set:
+            report.error("E_RULE_REGISTRY_SYNC", "registry", md_path, "派生表缺少或过期行：%s" % item.get("id"))
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description="只读校验 translation-methodology skill")
     parser.add_argument("--root", default=str(Path(__file__).resolve().parent.parent))
@@ -604,6 +687,7 @@ def main(argv=None):
         linked = check_links(root, report)
         check_orphans(root, report, linked)
         check_versions(root, report, fm)
+        check_rule_registry(root, report)
         check_budget(root, report)
         check_secrets(root, report)
         check_scripts(root, report)

@@ -11,7 +11,7 @@
 | 2 | 输入缺失或参数错误 |
 | 3 | 数据或实现错误 |
 
-`--json` 输出信封：`{"schema","tool","command","tool_version","ok","exit_code","errors":[],"warnings":[],"infos":[],"data":{}}`。每条诊断为 `{"level","code","kind","message","path","line"}`（`check_ledger.py` 无 `kind`/`path`）。`error` 总是失败；`warn` 在 `--strict` 下升为错误；`info` 只提示，永不被 `--strict` 升级。
+`--json` 输出信封：`{"schema","tool","command","tool_version","ok","exit_code","errors":[],"warnings":[],"infos":[],"data":{}}`。每条诊断为 `{"level","code","rule","kind","message","path","line"}`，`rule` 是规则登记册的规则 ID（未映射时为空串；`check_ledger.py` 无 `kind`/`path`/`rule`）。`error` 总是失败；`warn` 在 `--strict` 下升为错误；`info` 只提示，永不被 `--strict` 升级。
 
 ## validate_skill.py
 
@@ -48,7 +48,7 @@ python -B scripts/check_output.py --lexicon extra.tsv --baseline corpus.md FILE
 
 提示码（`info`，永不失败）：`I_LONG_SENTENCE`、`I_COLON_NEST`、`I_CJK_LATIN_SPACE`、`I_SINGLE_EM_DASH`、`I_RANGE_EN_DASH`、`I_RANGE_HYPHEN`、`I_UNTRANSLATED_PARAGRAPH`、`I_AI_FLAVOR`、`I_NUMBER_MISSING`、`I_NUMBER_EXTRA`、`I_LENGTH_RATIO`、`I_PARAGRAPH_COUNT`、`I_TERM_MISSING`、`I_THRESHOLD`、`I_BASELINE_RATIO`、`I_LEXICON_MISSING`。
 
-说明：标点体例依据 GB/T 15834—2011 的可机检条款（见 [标准条款照录](../references/09-appendix/06-standard-clauses.md)）；密度指标 M-34、M-35 只测不判；AI 味词表命中只作提示（`I_AI_FLAVOR`），不判错、不自动改写。默认检查根：当前目录（若输入均在其内），否则输入文件的公共祖先。
+说明：标点体例依据 GB/T 15834—2011 的可机检条款（见 [标准条款照录](../references/09-appendix/06-standard-clauses.md)）；规则编号与阈值见 [规则登记册](../references/09-appendix/07-rule-registry.md)。默认阈值来自 `assets/rules/rule-registry.json`（破折号密度 `dash_per_1000` 默认 info 复核线 6.0/千 N 单位，可用 `--thresholds` 覆盖）；`metrics` 另含 `yige_per_1000`（M-42）。密度指标 M-34、M-35、M-42 只测不判；AI 味词表命中只作提示（`I_AI_FLAVOR`），不判错、不自动改写。默认检查根：当前目录（若输入均在其内），否则输入文件的公共祖先。
 
 ## check_ledger.py
 
