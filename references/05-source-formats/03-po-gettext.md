@@ -15,10 +15,11 @@
 msgctxt "menu"
 msgid "Open"
 msgid_plural "Open files"
-msgstr "打开"
 msgstr[0] "打开"
 msgstr[1] "打开 %d 个文件"
 ```
+
+有 `msgid_plural` 的条目不得再写单数 `msgstr`，只写 `msgstr[0]`、`msgstr[1]` 等复数形式；否则 `msgfmt` 会报错或忽略。
 
 字段：
 
@@ -150,7 +151,7 @@ msgcmp zh_CN.po messages.pot
 
 ## 9. 到 Markdown 的投影
 
-PO 是消息目录，最终要求是中文 Markdown。投影方式按项目定义；常见两种：
+PO 是消息目录，最终要求是目标语 Markdown（默认中文）。投影方式按项目定义；常见两种：
 
 ### 9.1 文档型投影
 

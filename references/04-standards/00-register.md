@@ -93,7 +93,7 @@
 * 物作主语、名词化堆叠、静态表达。
 * 代词冗余、受词隔离、尾大不掉。
 
-细则与判例见 [01-grammar-and-syntax.md](01-grammar-and-syntax.md)。
+细则与判例见 [01-grammar-and-syntax.md](01-grammar-and-syntax.md)；十六轴编号与逐轴判据以 [07-deeuropeanization-axis.md](07-deeuropeanization-axis.md) 为唯一权威，本节只作总则提示。
 
 ### 4.3 公文腔与新闻腔
 
@@ -140,7 +140,7 @@ AI 生成文本的典型痕迹，应在逐段对照与通读中识别并消除�
 
 ### 5.2 保留 hedging
 
-学术写作常用 hedging 表示谨慎：可能、似乎、大致、在某种程度上、至少、据我所知、通常、往往。不要为了“果断”而删掉；也不要为了“ academic”而添加源文没有的 hedging。
+学术写作常用 hedging 表示谨慎：可能、似乎、大致、在某种程度上、至少、据我所知、通常、往往。不要为了“果断”而删掉；也不要为了“学术”而添加源文没有的 hedging。
 
 ### 5.3 保留批评与反讽
 

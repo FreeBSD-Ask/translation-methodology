@@ -34,11 +34,11 @@ NOTE: This is a toy example, not a philosophical argument.
 What counts as evidence? And when does evidence justify belief?
 ```
 
-再复制三张表到 `.work/brief/`：
+再复制三张表到对应目录：
 
-* [翻译简报](../../assets/templates/00-translation-brief.md)
-* [术语条目](../../assets/templates/01-terminology-record.md)
-* [审校报告](../../assets/templates/03-review-report.md)
+* [翻译简报](../../assets/templates/00-translation-brief.md) → `.work/brief/`
+* [术语条目](../../assets/templates/01-terminology-record.md) → `.work/terms/`
+* [审校报告](../../assets/templates/03-review-report.md) → `.work/reviews/`
 
 ## 2. 第一步：写一张最小简报
 
@@ -65,7 +65,7 @@ What counts as evidence? And when does evidence justify belief?
 2. **编码**：文件是否为 UTF-8、LF？用编辑器确认。
 3. **结构**：`NOTE:` 是 AsciiDoc 提示块；`==` 是二级节；没有表格、脚注、图片、交叉引用。
 4. **内容嫌疑**：本例是玩具文本，无参考文献、无引文、无年份；不需要外部核对。
-5. **版本记录**：计算 SHA-256，写入 `.work/brief/source-record.md`：
+5. **版本记录**：计算 SHA-256，写入 `.work/source/source-record.md`：
 
 ```text
 .work/source/evidence.adoc
@@ -79,7 +79,7 @@ notes: 教学样本，作者与内容均为虚构
 
 ## 4. 第三步：术语与风格
 
-本例只有两个需要定译的概念：
+本例只有三个需要定译的概念：
 
 | 源词 | 定译 | 理由 | 备注 |
 | ---- | ---- | ---- | ---- |
@@ -99,7 +99,7 @@ SD-001：本节“evidence”统一译“证据”，不作“明证”“证据
 
 ## 5. 第四步：初译
 
-按节翻译，保留结构。建议先在 `work/draft.md` 写，不要直接写 `output/`。一个可接受的初译：
+按节翻译，保留结构。建议先在 `.work/drafts/draft.md` 写，不要直接写 `output/`。一个可接受的初译：
 
 ```markdown
 # 论证据
@@ -129,7 +129,7 @@ SD-001：本节“evidence”统一译“证据”，不作“明证”“证据
 
 逐项打勾：
 
-* [ ] 段落数：源文 4 个内容块（标题、作者、两节、提示块），译文对应齐全。
+* [ ] 段落数：源文 7 个内容块（标题、作者、两个节标题、两段正文、提示块），译文对应齐全。
 * [ ] 节标题：两节都在，层级为 `##`，没有跳级。
 * [ ] 术语：evidence、proposition、justify 三词全文一致。
 * [ ] 提示块：保留为引用块，语义未变。

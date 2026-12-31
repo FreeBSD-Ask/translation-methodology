@@ -1,0 +1,32 @@
+name: 问题报告
+description: 报告文档、脚本或校验器的缺陷
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "安全问题请按 SECURITY.md 私密报告，不要开公开 Issue。"
+  - type: input
+    id: version
+    attributes:
+      label: 版本
+      description: SKILL.md 的 metadata.version
+    validations:
+      required: true
+  - type: textarea
+    id: what
+    attributes:
+      label: 问题描述
+      description: 文件、行号、预期与实际
+    validations:
+      required: true
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: 复现步骤
+    validations:
+      required: true
+  - type: textarea
+    id: evidence
+    attributes:
+      label: 证据
+      description: 命令输出、截图或链接

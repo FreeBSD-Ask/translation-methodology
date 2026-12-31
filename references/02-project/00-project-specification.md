@@ -1,6 +1,6 @@
 # 项目规格与翻译简报
 
-**定位**：本文件规定一个翻译项目在开工前必须确定哪些参数，以及这些参数如何写入翻译简报。参数分类参照 ISO 11669:2024 的内容／过程／其他三分法；简报模板见 [assets/templates/00-translation-brief.md](../../assets/templates/00-translation-brief.md)。
+**定位**：本文件规定一个翻译项目在开工前必须确定哪些参数，以及这些参数如何写入翻译简报。参数分类参照 ISO 11669:2024 的内容／过程／其他三分法；简报模板见 [assets/templates/00-translation-brief.md](../../assets/templates/00-translation-brief.md)。翻译简报是 L2 唯一权威；任务书（[07-task-book.md](../../assets/templates/07-task-book.md)）是执行派生表，引用简报参数，不得另设冲突字段。
 
 ## 1. 一条硬规则
 
@@ -15,6 +15,8 @@
 | 字段 | 必填 | 说明 | 示例 |
 | ---- | ---- | ---- | ---- |
 | `language_pair` | 是 | 源语言→目标语言及变体 | `en → zh-Hans` |
+| `target_lang_variant` | 是 | 目标语变体与文体惯例（非中文目标必填） | `zh-Hans`；`en-US` 学术论文；`de-DE` 学术专著 |
+| `target_style_conventions` | 宜 | 目标语特有的句法、标点、转写与排版惯例 | 见 [04-standards/08-target-language-and-chinglish.md](../04-standards/08-target-language-and-chinglish.md) §1–§4 |
 | `content_type` | 是 | 文本类型 | 学术论文、专著章节、百科词条、研究报告、课程材料 |
 | `audience` | 是 | 目标读者及其知识水平 | 哲学专业研究者与研究生；本科生；政策分析人员 |
 | `purpose` | 是 | 译文用途 | 学术出版、课堂教学、内部参考、快速理解 |
@@ -78,6 +80,7 @@
 
 | 字段 | 必填 | 说明 | 示例 |
 | ---- | ---- | ---- | ---- |
+| `owner` | 是 | 项目负责人／批准人 | 姓名或角色标识 |
 | `risk_level` | 是 | 风险等级 | A 高／B 中／C 低 |
 | `confidentiality` | 是 | 保密要求 | 未公开稿件，禁止上传公共 AI |
 | `rights` | 是 | 版权与许可 | 已取得中文翻译权；CC BY-NC-SA；内部使用 |
@@ -148,7 +151,7 @@
 
 ```text
 项目：On Evidence 中译
-源：source/evidence.adoc，sha256 <哈希>，2026-12-10 获取
+源：.work/source/evidence.adoc，sha256 <哈希>，2026-12-10 获取
 目标：zh-Hans Markdown
 读者：哲学专业本科生
 用途：课堂阅读，不出版

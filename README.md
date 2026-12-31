@@ -6,10 +6,12 @@
 
 * **完整流程**：P0 立项到 P10 维护，含入口、出口与回退判据。
 * **可执行标准**：语体、语法、去欧化汉语十六轴（D-1…D-16）、多语互译与中译英、术语、专名、引文、标点数字、Markdown 交付。
-* **LLM 初译工程**：JSONL 分治账本、反思三段（忠实初译／语言优化／回译核对）、哈希绑定与守恒校验。
-* **质量体系**：ISO 5060／MQM 七维错误分类、Critical／Major／Minor、加权密度阈值。
-* **源格式保真**：PDF、AsciiDoc、PO 的检查、转换与校验。
-* **可填写模板**：翻译简报、术语条目、审校报告、评分卡、缺陷日志、签收单、任务书、四件套。
+* **交换格式**：TBX／XLIFF／TMX 的导出、校验、回写与 round-trip（ISO 30042、ISO 21720:2024、ETSI GS LIS 002）。
+* **LLM 初译工程**：JSONL 分治账本、反思三段（step1／step2／review）、内容寻址、重试与幂等、令牌／成本预算。
+* **质量体系**：ISO 5060／MQM 七维错误分类、Critical／Major／Minor、加权密度阈值、抽样置信区间、评分者间信度、MQM 公式对齐。
+* **源格式保真**：PDF、AsciiDoc、PO 的检查、转换与校验；DOCX／HTML／EPUB／LaTeX 最小处理规则。
+* **合规与安全**：工具与模型许可证矩阵、威胁模型（提示注入、数据外泄、路径穿越、供应链）。
+* **可填写模板**：翻译简报、询问记录、术语条目、风格决策、审校报告、评分卡、缺陷日志、签收单、任务书、四件套、去欧化核对单、JSONL 账本、交换导出记录。
 * **判例与清单**：常见失败模式、阶段检查清单、外部标准登记。
 
 它不替代出版机构的编校、法律审读、版权审查与学科专家审稿，也不认证任何组织“符合 ISO 17100／ISO 5060”。
@@ -49,13 +51,14 @@ translation-methodology/
 ├── SECURITY.md              # 安全边界与漏洞报告
 ├── CONTRIBUTING.md          # 贡献与版本规则
 ├── scripts/
-│   ├── validate_skill.py    # 只读校验：frontmatter、链接、版本、危险模式
-│   └── check_output.py      # 只读检查交付物：标题、脚注、表格、代码、链接
+│   ├── validate_skill.py    # 只读校验：frontmatter、链接、版本、安全边界、危险模式
+│   └── check_output.py      # 只读检查交付物：编码、标题、脚注、表格、围栏、链接、引号
+├── tests/                   # unittest 回归测试与夹具
 ├── references/
 │   ├── README.md            # 方法论总览与逐文件索引
 │   ├── 00-guide/ ... 09-appendix/
 └── assets/
-    └── templates/           # 9 个可填写模板
+    └── templates/           # 12 个可填写模板
 ```
 
 渐进披露：启动时只加载 `name` 与 `description`；触发后加载 `SKILL.md`；具体分册与模板按需读取。
@@ -74,18 +77,19 @@ uvx --from skills-ref agentskills validate translation-methodology
 或在本目录运行自带校验（只读、无网络）：
 
 ```sh
-python scripts/validate_skill.py
-python scripts/check_output.py output/your-file.md
+python scripts/validate_skill.py --strict --audit
+python scripts/check_output.py --strict output/your-file.md
+python -m unittest discover -s tests -v
 ```
 
 规范要求：`name` 1–64 字符、小写字母数字与连字符、与父目录同名；`description` 1–1024 字符；`SKILL.md` 建议 500 行以内。本包另做链接闭包检查，确保 `references/` 与 `assets/` 中所有相对链接可达。
 
 ## 版本与许可
 
-* 版本：2.1.0（2026-12-28）。变更见 [CHANGELOG.md](CHANGELOG.md)。
-* 许可：BSD-2-Clause，全文见 [LICENSE](LICENSE)。
+* 版本：3.0.0（2026-12-31）。变更见 [CHANGELOG.md](CHANGELOG.md)。
+* 许可：BSD-2-Clause，全文见 [LICENSE](LICENSE)；版权归 SEP-CN contributors。
 * 引用标准不复制标准原文；标准版本与检索日见 [references/09-appendix/02-standards-register.md](references/09-appendix/02-standards-register.md)。
-* 贡献与行为准则随宿主仓库：[CONTRIBUTING.md](https://github.com/taophilosophy/SEP-CN/blob/main/CONTRIBUTING.md)、[CODE_OF_CONDUCT.md](https://github.com/taophilosophy/SEP-CN/blob/main/CODE_OF_CONDUCT.md)。
+* 贡献见本仓库 [CONTRIBUTING.md](CONTRIBUTING.md)；行为准则见 [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)（Contributor Covenant 2.1）。
 
 ## 与 SEP-CN 规则的关系
 

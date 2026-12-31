@@ -63,12 +63,12 @@
 ```bash
 # 示例：运行转换／组装
 <command> --input source --output output
-# 记录输出哈希
-sha256sum output/*.md > /tmp/first.sha
+# 记录输出哈希（放在项目 .work/tmp/，不写系统临时目录）
+sha256sum output/*.md > .work/tmp/first.sha
 # 再运行一次
 <command> --input source --output output
 # 比较
-sha256sum -c /tmp/first.sha
+sha256sum -c .work/tmp/first.sha
 ```
 
 要求：

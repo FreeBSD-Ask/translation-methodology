@@ -50,7 +50,11 @@
 
 **加权错误密度（weighted error density, D）**：按维度权重与严重度乘数计算的每千单位扣分。见 [06-quality/02-metrics-and-thresholds.md](../06-quality/02-metrics-and-thresholds.md) §4。
 
-**交付物（deliverable）**：最终交给客户或发布的中文 Markdown；默认只含译文与可选完成报告。
+**校对（proofreading）**：终稿的机械与格式检查，不承担内容重写。
+
+**交付物（deliverable）**：最终交给客户或发布的目标语 Markdown（默认中文）；默认只含译文与可选完成报告。
+
+**交换格式（exchange format）**：TBX、XLIFF、TMX 等用于术语、双语稿与翻译记忆互操作的格式；见 [04-standards/09-exchange-formats.md](../04-standards/09-exchange-formats.md)。
 
 **K**
 
@@ -62,11 +66,19 @@
 
 **零信任（zero trust）**：不默认任何源材料、既有译文、机器输出可信；使用前核验。
 
+**领域审阅（domain review）**：由学科专家检查概念、论证、事实与学科惯例；不替代语言审校。
+
 **M**
+
+**MQM（Multidimensional Quality Metrics）**：行业质量评估框架，提供七维错误分类与评分模型；与 ISO 5060 兼容／参照，不称“符合 ISO 5060”。
 
 **目标文本（target text）**：翻译产生的文本。
 
+**内容寻址（content addressing）**：用输入内容的哈希作为缓存键与账本主键，保证同输入同结果、可复算；见 [07-tooling/03-llm-engineering.md](../07-tooling/03-llm-engineering.md)。
+
 **Q**
+
+**去欧化（de-Europeanization）**：在语法正确的前提下，改写照搬源语句法、搭配与信息结构的汉语，使译文符合现代汉语学术书面语；以 D-1…D-16 十六轴为判据，不改命题。
 
 **前编辑（pre-editing）**：翻译前对源文做格式、分段、术语标注等处理，不改变语义。
 
@@ -74,15 +86,25 @@
 
 **人工审校（human review）**：由人对照源文或读者视角检查译文；是最终裁判。
 
+**回译（back-translation）**：从译文回译到源语，仅用于核对命题，不替代审校。
+
 **S**
 
 **审阅（review）**：从读者、领域、受众角度检查译文是否成立；不同于对照源文的修订。
+
+**试金石（touchstone）**：引入或修订规则、检查器、提示词前，用不少于三件代表性样本试跑并记录误报、漏报与成本；见 [04-standards/07-deeuropeanization-axis.md](../04-standards/07-deeuropeanization-axis.md) §8。
 
 **术语（term）**：在特定领域中表示概念的语言符号；一个术语对应一个概念，不等于普通词。
 
 **术语表（termbase）**：登记概念、源词、定译、定义、依据、状态的唯一事实源。
 
+**术语一致性（terminology consistency）**：同一概念在同一文本、同一项目内使用同一译名；不同概念可分列。
+
+**十六轴（sixteen axes, D-1…D-16）**：去欧化汉语的十六个判断轴；编号与判据以 [04-standards/07-deeuropeanization-axis.md](../04-standards/07-deeuropeanization-axis.md) 为唯一权威。
+
 **四件套（four-piece set）**：本方法论的完成判据：源审计与版本钉、术语与风格基线、审校与质量评估、交付签收。见 [00-guide/04-workspace-and-cleanup.md](../00-guide/04-workspace-and-cleanup.md) §5。
+
+**同人复核（self-review）**：译者本人复核；只能称“同人复核”，不得称“独立审校”；须声明限制并采取补偿措施。
 
 **T**
 
@@ -93,8 +115,6 @@
 **完备性（completeness）**：源文所有内容有明确去向；无漏段、漏注、漏图、漏引用。
 
 **X**
-
-**校对（proofreading）**：终稿的机械与格式检查，不承担内容重写。
 
 **询问记录（inquiry record）**：开工前向委托方逐项询问读者、用途、范围、质量等级、语域、术语与专名、引文与译注、交付格式、审校配置、验收判据等问题的回答记录；是翻译简报必填字段的来源，未答项阻塞开工。
 
@@ -123,8 +143,6 @@
 **状态机（state machine）**：用状态与转移描述翻译流程；阶段不得跳步，回退留记录。
 
 **准确性（accuracy）**：译文是否准确对应源文命题内容；包括误译、漏译、增译、数字／归属错误、伪引文。
-
-**术语一致性（terminology consistency）**：同一概念在同一文本、同一项目内使用同一译名；不同概念可分列。
 
 ## 缩略语
 

@@ -6,12 +6,12 @@
 
 | 字段 | 填写 |
 | ---- | ---- |
-| 文档路径 | `output/…` |
-| 正文 `text_sha256` | |
+| 文档路径 `doc` | `output/…` |
+| 正文 `text_sha256` | UTF-8，去掉 BOM 与末尾换行后计算 |
 | 审校者（reviewer） | |
-| 核对日期 | |
-| 源语 → 目标语 | 如 en → zh-Hans |
-| 提示词版本／哈希 | |
+| 核对日期 `reviewed_at` | YYYY-MM-DD |
+| 源语 → 目标语 | 如 en → zh-Hans（`source_lang`／`target_lang`） |
+| 提示词版本／哈希 | `prompt_version`／`prompt_sha256`（可选） |
 
 ## 逐轴核对（D-1…D-16）
 

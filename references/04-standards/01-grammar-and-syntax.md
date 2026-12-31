@@ -1,6 +1,6 @@
 # 语法、句法与反欧化
 
-**定位**：本文件规定译文的句法合法性、可读性与反欧化要求。语体总则见 [00-register.md](00-register.md)；标点见 [05-punctuation-numbers-units.md](05-punctuation-numbers-units.md)。本文件中的“应／不应”为要求，“宜／不宜”为推荐。
+**定位**：本文件规定译文的句法合法性、可读性与反欧化要求。语体总则见 [00-register.md](00-register.md)；标点见 [05-punctuation-numbers-units.md](05-punctuation-numbers-units.md)。反欧化的十六轴编号、逐轴判据与核对单以 [07-deeuropeanization-axis.md](07-deeuropeanization-axis.md) 为唯一权威，本文件只作语法层面的展开。本文件中的“应／不应”为要求，“宜／不宜”为推荐。
 
 ## 1. 句法的第一原则：说人话
 

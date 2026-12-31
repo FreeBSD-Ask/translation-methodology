@@ -10,7 +10,7 @@
 | ---- | ---- | ---- | ---- | -------------- |
 | L0 | 法律、强制性标准与伦理底线 | 版权、隐私、保密、学术诚信、强制性国家标准 | 著作权法、保密协议、出版合同 | 不可 |
 | L1 | 本方法论原则 | 翻译哲学、十二原则、伦理 | [01-principles/](../01-principles/) | 不可；只能按偏离登记 |
-| L2 | 项目规格 | 翻译简报、质量等级、角色、验收判据、偏离 | [assets/templates/00-translation-brief.md](../../assets/templates/00-translation-brief.md) | 可被委托人变更，但须留记录 |
+| L2 | 项目规格 | 翻译简报（唯一权威）＋执行任务书（派生表）、质量等级、角色、验收判据、偏离 | [assets/templates/00-translation-brief.md](../../assets/templates/00-translation-brief.md)、[assets/templates/07-task-book.md](../../assets/templates/07-task-book.md) | 可被委托人变更，但须留记录；简报与任务书冲突时以简报为准 |
 | L3 | 通用规范 | 语体、语法、术语、人名、引文、标点、Markdown、源格式、质量模型 | [04-standards/](../04-standards/)、[05-source-formats/](../05-source-formats/)、[06-quality/](../06-quality/) | 可；须在 L2 登记偏离 |
 | L4 | 流程与角色 | 端到端流程、阶段职责、工具使用 | [02-project/](../02-project/)、[03-process/](../03-process/)、[07-tooling/](../07-tooling/) | 可；须在 L2 登记裁剪或偏离 |
 | L5 | 模板与检查清单 | 表格、报告、清单 | [assets/templates/](../../assets/templates/)、[09-appendix/01-checklists.md](../09-appendix/01-checklists.md) | 可；模板字段可增删，但证据不得缺 |
@@ -80,6 +80,8 @@
 | 源格式保真 | 方法论维护者＋工具维护者 | 决策记录＋次版本；转换器变更须回归 |
 | 质量模型、错误分类、阈值 | 方法论维护者＋QA | 决策记录＋主版本；阈值变更须有数据 |
 | 模板与清单 | 方法论维护者 | 次版本或修订号 |
+| 交换格式与翻译记忆（TBX／XLIFF／TMX） | 方法论维护者＋工具维护者 | 决策记录＋次版本；字段映射变更须回归 |
+| 统计方法与 MQM 对齐 | 方法论维护者＋QA | 决策记录＋主版本；公式或阈值变更须有数据 |
 | 项目执行记录 | 项目负责人 | 只追加；不改写历史 |
 
 ## 6. 条款引用格式

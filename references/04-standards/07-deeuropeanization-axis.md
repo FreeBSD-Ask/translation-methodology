@@ -1,7 +1,7 @@
 # 去欧化汉语：D-1…D-16 十六轴专章
 
 **适用方向**：源语 X → 目标语汉语（现代学术书面语）。
-**定位**：本文件是 [语法与句法](01-grammar-and-syntax.md) 反欧化条款的展开与操作化，不是另立标准；两处冲突时以本文件的轴编号为准，并回改 [语法与句法](01-grammar-and-syntax.md)。
+**定位**：本文件是反欧化十六轴的唯一权威：D-1…D-16 的编号、名称、判据与核对单以本文件为准；[语法与句法](01-grammar-and-syntax.md) 与 [语体总则](00-register.md) 只作语法层面的展开与总则提示，冲突时以本文件为准。本文件不是另立标准。
 **相关**：[语体总则](00-register.md)、[错误分类与严重度](../06-quality/01-error-typology.md)、[AI 与机器翻译](../07-tooling/01-ai-and-machine-translation.md)、[检查与门禁](../07-tooling/02-checks-and-gates.md)。
 
 ## 1 为什么单列专章
@@ -101,7 +101,7 @@
 
 * **识别**：“已经”“将会”“曾于”“正在进行”等照搬时态标记。
 * **改写**：汉语靠时间词、语境与“了／过／着”表时体；英文完成时在汉语中常无须标记。
-* **例**：“他已经已经完成了这一工作”→“他已完成这一工作”（“已经”可留一个，视节奏）。
+* **例**：“他已经已经完成了这一工作”→“他已完成这一工作”（“已经”可留一个，视节奏；此为病句示例，正常译文不应出现重复）。
 
 ### D-10 伪术语与虚量词
 
@@ -147,9 +147,9 @@
 
 ## 5 操作流程
 
-1. **ST1 忠实初译**：只求准确，不刻意去欧化；保留源语句法痕迹以便对照。
-2. **ST2 语言优化**：按 D-1…D-16 逐轴通读，逐句改写；每轴在核对单记录 `verdict`、`reviewer`、`evidence`（回源定位或 diff 摘要）。
-3. **ST3 回译核对**：只对 ST2 做回译或命题核对，输出 `pass` 或 `issues`，**不改稿**；发现命题漂移退回 ST2。
+1. **step1 忠实初译**：只求准确，不刻意去欧化；保留源语句法痕迹以便对照。
+2. **step2 语言优化**：按 D-1…D-16 逐轴通读，逐句改写；每轴在核对单记录 `verdict`、`reviewer`、`evidence`（回源定位或 diff 摘要）。
+3. **review 回译核对**：只对 step2 做回译或命题核对，输出 `pass` 或 `issues`，**不改稿**；发现命题漂移退回 step2。
 4. **机器初筛**：确定性规则只作标旗（如“被”字密度、破折号密度、“进行＋名词”候选），**不得直接判错，不得自动替换**。
 5. **人审终裁**：逐条判定 `fixed`（已改）、`waived`（保留并说明理由）、`false-positive`（误报）；同类误报两次入白名单。
 
@@ -161,7 +161,11 @@
 {
   "schema": "deeuropeanization-checklist/v1",
   "doc": "path/to/target.md",
-  "text_sha256": "<目标文正文 SHA-256>",
+  "source_lang": "en",
+  "target_lang": "zh-Hans",
+  "text_sha256": "<目标文正文 SHA-256，UTF-8，不含 front matter 的规范化文本>",
+  "prompt_version": "<提示词版本>",
+  "prompt_sha256": "<提示词哈希>",
   "axes": [
     {
       "axis": "D-1",
@@ -175,7 +179,8 @@
 ```
 
 * `verdict` 为 `waived` 或 `false-positive` 时 `evidence` 必填理由。
-* `text_sha256` 绑定正文；正文任何改动后旧核对单失效，须重跑。
+* `text_sha256` 绑定正文；正文任何改动后旧核对单失效，须重跑。哈希范围与算法写入项目简报；默认 UTF-8 编码、去掉 BOM 与末尾换行后计算。
+* `source_lang`／`target_lang`、`prompt_version`／`prompt_sha256` 为可选扩展字段；Markdown 核对单模板（[assets/templates/09-deeuropeanization-checklist.md](../../assets/templates/09-deeuropeanization-checklist.md)）与本 JSON 字段同名，不得另起字段名。
 * 机器校验只校字段完备性、枚举合法性与哈希一致，不替代语义判断。
 
 ## 7 提示词接入要点

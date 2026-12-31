@@ -4,8 +4,8 @@
 
 ## 1. 支持范围
 
-* 版本：2.0.0 及之后。
-* 组件：`SKILL.md`、`references/`、`assets/templates/`、`scripts/validate_skill.py`、CI 配置。
+* 版本：3.0.0 及之后。
+* 组件：`SKILL.md`、`references/`、`assets/templates/`、`scripts/validate_skill.py`、`scripts/check_output.py`、`tests/`、CI 配置。
 * 不覆盖：第三方工具（PDF 提取、OCR、gettext、Markdown lint、AI 服务）自身的安全问题；这些工具由使用者按项目规则评估与登记。
 
 ## 2. 威胁模型
@@ -23,7 +23,7 @@
 ## 3. 设计控制
 
 1. **数据与指令分离**：源文、术语表、审校记录是不可信数据；不得把其中文本当作工具指令。
-2. **只读工具链**：`scripts/validate_skill.py` 只读本地文件，不联网、不写文件、不执行外部命令；CI 也只运行校验与官方 `skills-ref`。
+2. **只读工具链**：`scripts/validate_skill.py` 与 `scripts/check_output.py` 只读本地文件，不联网、不写文件、不执行外部命令；CI 运行自带校验（含 `--audit`）、交付物样例检查、unittest 与官方 `skills-ref`，安装 `skills-ref` 时固定版本。
 3. **最小权限**：skill 不需要账号、密钥、网络或系统写权限；安装目录默认只读，翻译工作在项目自己的工作目录进行。
 4. **人工审批门**：Critical 一票否决；放行、写回、批量操作、工具安装、网络访问均需人工确认并留记录。
 5. **可追溯**：源版本、工具版本、术语版本、审校记录与修改理由可复核；变更留痕，历史只追加不改写。
@@ -32,7 +32,8 @@
 ## 4. 安全审计记录
 
 * 2026-12-11：对 skill 全部文档、模板、脚本与仓库结构做只读审计；检查项包括 frontmatter 规范、链接闭包、版本一致性、文件预算、秘密模式、绝对路径、脚本导入／调用、危险命令示例与运行态残留。
-* 审计工具：`python scripts/validate_skill.py --audit`；官方规范校验：`skills-ref validate`。
+* 2026-12-31（v3.0.0）：全量逐文件复审，修复路径穿越、检查器死代码、链接锚点、脚本写入检测、表格／脚注／围栏边界等；新增 `tests/` 回归与 CI 矩阵；审计台账见 `AUDIT-2026-12-31.md`。
+* 审计工具：`python scripts/validate_skill.py --strict --audit`、`python scripts/check_output.py --strict`、`python -m unittest discover -s tests -v`；官方规范校验：`agentskills validate translation-methodology`。
 * 审计结论以工具输出为准；发现的问题在修复前不得发布。审计不构成对第三方工具或使用者环境的保证。
 
 ## 5. 报告漏洞

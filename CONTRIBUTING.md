@@ -23,9 +23,9 @@
 提交前运行：
 
 ```sh
-python scripts/validate_skill.py
-python scripts/validate_skill.py --audit
-python scripts/check_output.py output/your-file.md
+python scripts/validate_skill.py --strict --audit
+python scripts/check_output.py --strict tests/fixtures/valid-output.md
+python -m unittest discover -s tests -v
 ```
 
 官方规范校验（在父目录运行）：
@@ -37,10 +37,12 @@ uvx --from skills-ref agentskills validate translation-methodology
 
 要求：
 
-* 错误为 0；警告逐条判断并记录理由。
+* 错误为 0；警告逐条判断并记录理由（`--strict` 会把警告升为错误）。
 * 所有相对链接可达；`references/` 与 `assets/` 无孤儿文件。
 * `SKILL.md` 不超过 500 行；单个 Markdown 不超过 1000 行或 100 KB。
 * 无秘密、绝对路径、运行态缓存与 `.work/` 残留。
+* 脚本只读、离线、标准库白名单；写盘与网络调用会被校验器拒绝。
+* 发布前按 [RELEASING.md](RELEASING.md) 执行发布清单。
 
 ## 4. 提交信息
 

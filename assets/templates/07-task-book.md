@@ -1,6 +1,6 @@
 # 任务书模板
 
-**定位**：本模板是项目的执行任务书。内容参数以 [00-translation-brief.md](00-translation-brief.md) 为详细底表；本模板补齐执行所需的范围、里程碑、角色、交付、验收、进度标记与变更控制。规则见 [02-project/00-project-specification.md](../../references/02-project/00-project-specification.md) 与 [03-process/00-workflow.md](../../references/03-process/00-workflow.md)。
+**定位**：本模板是项目的执行任务书，引用 [00-translation-brief.md](00-translation-brief.md)（L2 唯一权威）的内容参数；本模板补齐执行所需的范围、里程碑、角色、交付、验收、进度标记与变更控制，不得另设与简报冲突的字段。规则见 [02-project/00-project-specification.md](../../references/02-project/00-project-specification.md) 与 [03-process/00-workflow.md](../../references/03-process/00-workflow.md)。
 
 **使用方式**：复制到项目 `.work/` 下填写，**不入 Git**；完成后按 [00-guide/04-workspace-and-cleanup.md](../../references/00-guide/04-workspace-and-cleanup.md) 压缩为完成报告并删除。若项目已有自己的任务书模板，以其为准；本模板是可迁移基线。
 
@@ -15,7 +15,7 @@
 | 任务书版本 | |
 | 创建日期 | |
 | 计划完成日期 | |
-| 当前状态 | proposed／in_progress／blocked／review／done／cancelled |
+| 当前状态 | proposed／approved／source_audited／prepared／drafted／self_checked／revised／reviewed／proofread／qa_passed／delivered／maintained（blocked／cancelled 为独立标志；见 03-process/00-workflow.md §2） |
 
 ## 2. 源文与范围
 
@@ -97,8 +97,9 @@
 | P5 双语修订 | | | Critical=0；Major 有处置 | |
 | P6 审阅 | | | 单语／领域意见处置 | |
 | P7 校对 | | | 格式、标点、引用检查通过 | |
-| P8 质量评估 | | | 评分卡＋放行结论 | |
+| P8 质量评估与放行 | | | 评分卡＋放行结论 | |
 | P9 交付与清理 | | | 签收＋`.work/` 删除 | |
+| P10 维护与更新 | | | 反馈渠道＋源文更新监控＋勘误记录 | |
 
 阶段可合并，但不得跳证据；合并时在任务书注明。
 

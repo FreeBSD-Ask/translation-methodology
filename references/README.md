@@ -1,6 +1,6 @@
 # 学术翻译方法论
 
-**版本**：2.1.0｜**状态**：稳定参考基线（Agent Skill 形态）｜**日期**：2026-12-28｜**许可**：BSD-2-Clause；引用标准不复制标准原文
+**版本**：3.0.0｜**状态**：稳定参考基线（Agent Skill 形态）｜**日期**：2026-12-31｜**许可**：BSD-2-Clause；引用标准不复制标准原文
 
 本方法论是一套**可迁移的学术文档翻译方法论**：把 SEP-CN 项目在实践中形成的翻译哲学、流程、规范、质量监测与工程纪律，提炼为不依赖具体项目的参考基线。它面向的典型任务是：源文件为 PDF、AsciiDoc、PO/gettext 或其他结构化文本，最终交付中文 Markdown；文本类型为学术论文、专著章节、百科全书词条、研究报告与学术出版配套材料。
 
@@ -58,7 +58,7 @@
 | `references/05-source-formats/` | 源格式保真总则与 PDF／AsciiDoc／PO 专章 | 译者、工程师 | 参考／操作 |
 | `references/06-quality/` | 质量模型、错误分类、度量阈值、一致性、稳定性、完备性 | 审校者、QA、项目经理 | 参考／操作 |
 | `references/07-tooling/` | 工具链、AI／机器翻译、检查与门禁 | 工程师、译者 | 操作／参考 |
-| `assets/templates/` | 翻译简报、术语条目、风格决策、审校报告、评分卡、缺陷日志、签收单 | 所有人 | 模板 |
+| `assets/templates/` | 翻译简报、询问记录、术语条目、风格决策、审校报告、评分卡、缺陷日志、签收单、任务书、四件套、去欧化核对单、JSONL 账本、交换导出记录 | 所有人 | 模板 |
 | `references/09-appendix/` | 术语表、检查清单、标准登记册、判例库 | 所有人 | 参考 |
 
 ### 4.1 文件索引
@@ -105,6 +105,7 @@
 * [04-standards/06-markdown-output.md](04-standards/06-markdown-output.md)：中文 Markdown 交付规范。
 * [04-standards/07-deeuropeanization-axis.md](04-standards/07-deeuropeanization-axis.md)：去欧化汉语 D-1…D-16 十六轴判据、例证、核对单、提示词接入与试金石治理。
 * [04-standards/08-target-language-and-chinglish.md](04-standards/08-target-language-and-chinglish.md)：目标语言参数化、中译英去中式英语清单、日／德／法／俄／阿等语言对要点、转写与混语检查。
+* [04-standards/09-exchange-formats.md](04-standards/09-exchange-formats.md)：TBX／XLIFF／TMX 的导出、校验、回写与 round-trip。
 
 **源格式**
 
@@ -121,12 +122,15 @@
 * [06-quality/03-consistency-control.md](06-quality/03-consistency-control.md)：一致性控制。
 * [06-quality/04-stability-and-reproducibility.md](06-quality/04-stability-and-reproducibility.md)：稳定性与可复现。
 * [06-quality/05-completeness-and-closure.md](06-quality/05-completeness-and-closure.md)：完备性与闭合。
+* [06-quality/06-statistics-and-mqm.md](06-quality/06-statistics-and-mqm.md)：抽样置信区间、样本量、评分者间信度与 MQM 公式对齐。
 
 **工具**
 
 * [07-tooling/00-toolchain.md](07-tooling/00-toolchain.md)：工具链分层与选型判据。
 * [07-tooling/01-ai-and-machine-translation.md](07-tooling/01-ai-and-machine-translation.md)：AI／MT 使用边界与译后编辑。
 * [07-tooling/02-checks-and-gates.md](07-tooling/02-checks-and-gates.md)：检查器、门禁与判定权。
+* [07-tooling/03-llm-engineering.md](07-tooling/03-llm-engineering.md)：内容寻址账本、重试与幂等、令牌／成本预算、上下文注入预算。
+* [07-tooling/04-threat-model.md](07-tooling/04-threat-model.md)：提示注入、数据外泄、路径穿越、供应链与过度代理。
 
 **模板**
 
@@ -140,7 +144,9 @@
 * [../assets/templates/07-task-book.md](../assets/templates/07-task-book.md)：可执行任务书（范围、角色、里程碑、验收、进度标记）。
 * [../assets/templates/08-four-piece-set.md](../assets/templates/08-four-piece-set.md)：四件套合并填报表（源审计、术语风格、审校 QA、签收）。
 * [../assets/templates/09-deeuropeanization-checklist.md](../assets/templates/09-deeuropeanization-checklist.md)：去欧化 D-1…D-16 逐轴核对单（verdict／reviewer／evidence 与试金石记录）。
-* [../assets/templates/10-llm-jsonl-ledger.md](../assets/templates/10-llm-jsonl-ledger.md)：LLM 初译 JSONL 分治账本字段、守恒校验与提示词装配要求。
+* [../assets/templates/10-llm-jsonl-ledger.md](../assets/templates/10-llm-jsonl-ledger.md)：LLM 初译 JSONL 分治账本字段、内容寻址、守恒校验与提示词装配要求。
+* [../assets/templates/11-inquiry-record.md](../assets/templates/11-inquiry-record.md)：第 0 步开工询问记录。
+* [../assets/templates/12-exchange-export.md](../assets/templates/12-exchange-export.md)：TBX／XLIFF／TMX 导出、校验与回写记录。
 
 **附录**
 
@@ -148,6 +154,7 @@
 * [09-appendix/01-checklists.md](09-appendix/01-checklists.md)：各阶段检查清单。
 * [09-appendix/02-standards-register.md](09-appendix/02-standards-register.md)：外部标准登记与版本状态。
 * [09-appendix/03-casebook.md](09-appendix/03-casebook.md)：常见失败模式与判例。
+* [09-appendix/04-license-matrix.md](09-appendix/04-license-matrix.md)：工具与模型许可证矩阵、交付合规。
 
 ## 5. 如何采用
 
@@ -204,7 +211,7 @@
 * **次版本**：新增章节、模板字段或指标，向后兼容。
 * **修订号**：文字澄清、链接修复、判例补充，不改变要求。
 
-变更记录见 skill 根目录的 [CHANGELOG.md](../CHANGELOG.md)；本文件不再复制变更表，避免两处漂移。当前版本为 2.1.0（2026-12-28），主要变更：新增去欧化十六轴专章与核对单模板、目标语言参数化与中译英／多语互译专章、LLM 初译 JSONL 分治账本模板，SKILL 路由与描述同步扩展。
+变更记录见 skill 根目录的 [CHANGELOG.md](../CHANGELOG.md)；本文件不再复制变更表，避免两处漂移。当前版本为 3.0.0（2026-12-31），主要变更：新增交换格式与翻译记忆、LLM 工程治理、统计与 MQM 对齐、许可证矩阵、威胁模型五章；脚本加固与测试；文档一致性修订；标准登记册更新。
 
 变更控制遵循 `00-guide/02-normative-hierarchy.md`：影响要求的修改应留下决策记录；仅文字修订可直接提交，但须在提交信息中说明。
 

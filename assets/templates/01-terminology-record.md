@@ -51,8 +51,9 @@ notes: "同形异义：argument 另有‘论证’义；此处不适用。"
 | `source_lang` | 源语言代码 |
 | `target_term` | 主形 |
 | `status` | preferred／admitted／deprecated／forbidden |
-| `definition` | 概念定义；无定义至少写语境 |
-| `domain` | 学科分支 |
+| `definition` | 概念定义（宜填；无定义至少写语境） |
+| `domain` | 学科分支（宜填） |
+| `target_lang` | 目标语言代码（多语项目必填） |
 | `sources` | 依据与日期 |
 | `owner` | 负责人 |
 | `date` | 定稿日期 |

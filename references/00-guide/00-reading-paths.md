@@ -27,7 +27,7 @@
 3. [03-process/00-workflow.md](../03-process/00-workflow.md)：自己在流程中的位置。
 4. [03-process/01-intake-and-source-audit.md](../03-process/01-intake-and-source-audit.md) 与 [03-process/02-preparation.md](../03-process/02-preparation.md)：开工前必须做的事。
 5. [03-process/03-drafting.md](../03-process/03-drafting.md)：初译与自检。
-6. [04-standards/00-register.md](../04-standards/00-register.md) 至 [04-standards/06-markdown-output.md](../04-standards/06-markdown-output.md)：中文写作与交付规范。
+6. [04-standards/00-register.md](../04-standards/00-register.md) 至 [04-standards/08-target-language-and-chinglish.md](../04-standards/08-target-language-and-chinglish.md)：写作、去欧化与交付规范（目标语非汉语时重点读 08）。
 7. [05-source-formats/](../05-source-formats/) 中与源格式对应的那一章。
 8. [09-appendix/01-checklists.md](../09-appendix/01-checklists.md)：初译自检清单。
 
@@ -66,7 +66,12 @@
 | 源文件是 PO | [05-source-formats/03-po-gettext.md](../05-source-formats/03-po-gettext.md) | 同上 |
 | 术语争议 | [04-standards/02-terminology.md](../04-standards/02-terminology.md) | [04-standards/03-names-and-proper-nouns.md](../04-standards/03-names-and-proper-nouns.md) |
 | 引文与参考文献 | [04-standards/04-citations-references-notes.md](../04-standards/04-citations-references-notes.md) | [09-appendix/02-standards-register.md](../09-appendix/02-standards-register.md) |
-| 中文读起来像翻译腔 | [04-standards/01-grammar-and-syntax.md](../04-standards/01-grammar-and-syntax.md) | [04-standards/00-register.md](../04-standards/00-register.md) |
+| 中文读起来像翻译腔 | [04-standards/01-grammar-and-syntax.md](../04-standards/01-grammar-and-syntax.md) | [04-standards/07-deeuropeanization-axis.md](../04-standards/07-deeuropeanization-axis.md)、[04-standards/00-register.md](../04-standards/00-register.md) |
+| 目标语不是汉语／中译英 | [04-standards/08-target-language-and-chinglish.md](../04-standards/08-target-language-and-chinglish.md) | [04-standards/03-names-and-proper-nouns.md](../04-standards/03-names-and-proper-nouns.md) |
+| 与 CAT／TMS 交换术语或双语稿 | [04-standards/09-exchange-formats.md](../04-standards/09-exchange-formats.md) | [04-standards/02-terminology.md](../04-standards/02-terminology.md) |
+| LLM 账本、重试、成本预算 | [07-tooling/03-llm-engineering.md](../07-tooling/03-llm-engineering.md) | [assets/templates/10-llm-jsonl-ledger.md](../../assets/templates/10-llm-jsonl-ledger.md) |
+| 抽样置信区间与 MQM 对齐 | [06-quality/06-statistics-and-mqm.md](../06-quality/06-statistics-and-mqm.md) | [06-quality/02-metrics-and-thresholds.md](../06-quality/02-metrics-and-thresholds.md) |
+| 许可证与供应链合规 | [09-appendix/04-license-matrix.md](../09-appendix/04-license-matrix.md) | [07-tooling/04-threat-model.md](../07-tooling/04-threat-model.md) |
 | Markdown 格式问题 | [04-standards/06-markdown-output.md](../04-standards/06-markdown-output.md) | [07-tooling/02-checks-and-gates.md](../07-tooling/02-checks-and-gates.md) |
 | 质量评估与放行 | [06-quality/02-metrics-and-thresholds.md](../06-quality/02-metrics-and-thresholds.md) | [03-process/05-quality-evaluation.md](../03-process/05-quality-evaluation.md) |
 | 用 AI 辅助翻译 | [07-tooling/01-ai-and-machine-translation.md](../07-tooling/01-ai-and-machine-translation.md) | [01-principles/02-ethics-and-integrity.md](../01-principles/02-ethics-and-integrity.md) |
@@ -104,6 +109,8 @@
 * [09-appendix/03-casebook.md](../09-appendix/03-casebook.md)：判例库，遇到具体问题时查。
 * [06-quality/04-stability-and-reproducibility.md](../06-quality/04-stability-and-reproducibility.md)：只有做批量或长期维护时才需要。
 * [07-tooling/00-toolchain.md](../07-tooling/00-toolchain.md)：工具选型时再读。
+* [04-standards/07-deeuropeanization-axis.md](../04-standards/07-deeuropeanization-axis.md) 与 [04-standards/08-target-language-and-chinglish.md](../04-standards/08-target-language-and-chinglish.md)：做去欧化审校或目标语非汉语时再逐轴读。
+* [04-standards/09-exchange-formats.md](../04-standards/09-exchange-formats.md)、[07-tooling/03-llm-engineering.md](../07-tooling/03-llm-engineering.md)、[06-quality/06-statistics-and-mqm.md](../06-quality/06-statistics-and-mqm.md)、[09-appendix/04-license-matrix.md](../09-appendix/04-license-matrix.md)、[07-tooling/04-threat-model.md](../07-tooling/04-threat-model.md)：涉及交换格式、LLM 工程、统计推断、许可证或安全威胁时再读。
 * [09-appendix/02-standards-register.md](../09-appendix/02-standards-register.md)：写项目规则或对外声明时再逐条核对。
 
 ## 6. 读完之后的自检
