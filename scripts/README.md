@@ -50,7 +50,7 @@ python -B scripts/check_output.py --lexicon extra.tsv --baseline corpus.md FILE
 
 说明：标点体例依据 GB/T 15834—2011 的可机检条款（见 [标准条款照录](../references/09-appendix/06-standard-clauses.md)）；规则编号与阈值见 [规则登记册](../references/09-appendix/07-rule-registry.md)。
 
-默认阈值来自 `assets/rules/rule-registry.json`：破折号密度 `dash_per_1000` 与量词“一个”密度 `yige_per_1000` 各为 **6.0/千 N 单位独立硬上限**（正文 `units ≥ 500` 才判定，超线报 `E_DASH_DENSITY`／`E_YIGE_DENSITY`，退出码 1；`--thresholds` 可覆盖数值）；其余阈值仍输出 `I_THRESHOLD` 提示。AI 味词表命中只作提示（`I_AI_FLAVOR`），不判错、不自动改写；独立 AI 味检测后续另立规格。默认检查根：当前目录（若输入均在其内），否则输入文件的公共祖先。
+默认阈值来自 `assets/rules/rule-registry.json`：破折号密度 `dash_per_1000` 与量词“一个”密度 `yige_per_1000` 各为 **6.0/千 N 单位独立硬上限**（正文 `units ≥ 500` 才判定，超线报 `E_DASH_DENSITY`／`E_YIGE_DENSITY`，退出码 1；`--thresholds` 可覆盖数值）；其余阈值仍输出 `I_THRESHOLD` 提示。AI 味词表命中只作提示（`I_AI_FLAVOR`），不判错、不自动改写（已退役的 `AI-033`～`AI-038` 不再命中）；独立 AI 味检测规格见 [05-ai-flavor-detection-spec.md](../references/07-tooling/05-ai-flavor-detection-spec.md)。默认检查根：当前目录（若输入均在其内），否则输入文件的公共祖先。
 
 ## check_ledger.py
 

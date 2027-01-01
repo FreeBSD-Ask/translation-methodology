@@ -220,5 +220,22 @@ class CheckOutputTest(unittest.TestCase):
             self.assertNotIn("E_YIGE_DENSITY", codes)
 
 
+    def test_high_baseline_connectors_not_flagged_by_ai_flavor(self):
+        with tempfile.TemporaryDirectory() as d:
+            text = "# T\n\n首先说明前提。其次给出定义。最后总结结论。此外补充一点。另一方面看反面。总之保持克制。\n"
+            p = w(Path(d) / "a.md", text)
+            code, out = self.run_cli("--strict", "--json", str(p))
+            self.assertEqual(code, 0, out)
+            self.assertNotIn("I_AI_FLAVOR", out)
+
+    def test_remaining_ai_flavor_lexicon_still_info_under_strict(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = w(Path(d) / "a.md", "# T\n\n值得注意的是，前提本身仍需论证。\n")
+            code, out = self.run_cli("--strict", "--json", str(p))
+            self.assertEqual(code, 0, out)
+            self.assertIn("I_AI_FLAVOR", out)
+            self.assertIn("style.ai-flavor.lexicon", out)
+
+
 if __name__ == "__main__":
     unittest.main()
