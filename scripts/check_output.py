@@ -30,7 +30,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
 
-TOOL_VERSION = "3.2.0"
+TOOL_VERSION = "3.2.1"
 SCHEMA = "translation-methodology/check-output/v2"
 TOOL = "translation-methodology/check_output"
 

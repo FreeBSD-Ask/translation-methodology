@@ -26,7 +26,7 @@ import re
 import sys
 from pathlib import Path
 
-TOOL_VERSION = "3.2.0"
+TOOL_VERSION = "3.2.1"
 SCHEMA = "translation-methodology/validate/v1"
 
 # 只跳过 VCS 目录；运行态/缓存目录必须进入卫生检查，否则永远无法报错。
