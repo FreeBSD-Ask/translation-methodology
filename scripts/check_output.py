@@ -30,7 +30,7 @@ from collections import Counter
 from pathlib import Path
 from urllib.parse import unquote
 
-TOOL_VERSION = "3.2.1"
+TOOL_VERSION = "3.3.0"
 SCHEMA = "translation-methodology/check-output/v2"
 TOOL = "translation-methodology/check_output"
 
@@ -44,6 +44,8 @@ BUILTIN_LEXICONS = ("assets/lexicon/ai-flavor-zh.tsv", "assets/lexicon/deeuro-pa
 RULE_REGISTRY = "assets/rules/rule-registry.json"
 CODE_RULE = {}
 METRIC_RULE = {}
+HARD_CODES = {}
+THRESHOLD_MIN_UNITS = {}
 
 HAN = r"\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff"
 HAN_RE = re.compile("[" + HAN + "]")
@@ -949,10 +951,26 @@ def compute_density(metrics):
 def apply_thresholds(path, density, thresholds, report):
     if not thresholds:
         return
+    units = density.get("units")
     for key, limit in thresholds.items():
         value = density.get(key)
-        if isinstance(value, (int, float)) and isinstance(limit, (int, float)) and not isinstance(value, bool) and value > limit:
-            report.info("I_THRESHOLD", "metric", path, "指标 %s 为 %s，超过复核线 %s" % (key, value, limit), rule=METRIC_RULE.get(key, ""))
+        if not (isinstance(value, (int, float)) and isinstance(limit, (int, float)) and not isinstance(value, bool) and value > limit):
+            continue
+        min_units = THRESHOLD_MIN_UNITS.get(key, 0)
+        if min_units and isinstance(units, (int, float)) and units < min_units:
+            continue
+        rule = METRIC_RULE.get(key, "")
+        hard_code = HARD_CODES.get(key)
+        if hard_code:
+            report.error(
+                hard_code,
+                "metric",
+                path,
+                "指标 %s 为 %s，超过独立硬上限 %s" % (key, value, limit),
+                rule=rule,
+            )
+        else:
+            report.info("I_THRESHOLD", "metric", path, "指标 %s 为 %s，超过复核线 %s" % (key, value, limit), rule=rule)
 
 
 def ratio_report(path, density, baseline_density, report):
@@ -1183,22 +1201,25 @@ def build_parser():
 
 
 def load_registry(report):
-    """读取规则登记册：返回 (默认阈值 dict, code→rule 映射)；缺失时只提示。"""
+    """读取规则登记册：返回默认阈值、code/metric→rule、硬上限代码与最小 units。"""
     path = SKILL_ROOT / RULE_REGISTRY
     defaults = {}
     code_map = {}
     metric_map = {}
+    hard_codes = {}
+    min_units = {}
     if not path.is_file():
         report.info("I_REGISTRY_MISSING", "registry", path, "规则登记册不存在，跳过默认阈值与规则映射")
-        return defaults, code_map, metric_map
+        return defaults, code_map, metric_map, hard_codes, min_units
     try:
         data = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, ValueError) as exc:
         report.error("E_REGISTRY_UNREADABLE", "registry", path, "规则登记册无法读取：%s" % exc)
-        return defaults, code_map, metric_map
+        return defaults, code_map, metric_map, hard_codes, min_units
     for item in data.get("rules", []):
         rid = item.get("id", "")
-        for code in item.get("codes", []):
+        item_codes = [str(c) for c in item.get("codes", [])]
+        for code in item_codes:
             if code not in code_map:
                 code_map[code] = rid
         metric = item.get("metric") or ""
@@ -1207,7 +1228,13 @@ def load_registry(report):
             thr = item.get("threshold") or {}
             if isinstance(thr, dict) and isinstance(thr.get("default"), (int, float)) and thr.get("unit") == "per_1000_N":
                 defaults[metric] = thr["default"]
-    return defaults, code_map, metric_map
+                if isinstance(thr.get("min_units"), int) and thr["min_units"] > 0:
+                    min_units[metric] = thr["min_units"]
+                if item.get("level") == "error":
+                    err_code = next((c for c in item_codes if c.startswith("E_")), "")
+                    if err_code:
+                        hard_codes[metric] = err_code
+    return defaults, code_map, metric_map, hard_codes, min_units
 
 
 def main(argv=None):
@@ -1250,9 +1277,11 @@ def main(argv=None):
     lexicon.load_builtin(report, args.no_lexicon)
     for extra in args.lexicon:
         lexicon.load(extra, report, required=True)
-    reg_thresholds, code_map, metric_map = load_registry(report)
+    reg_thresholds, code_map, metric_map, hard_codes, min_units = load_registry(report)
     CODE_RULE.update(code_map)
     METRIC_RULE.update(metric_map)
+    HARD_CODES.update(hard_codes)
+    THRESHOLD_MIN_UNITS.update(min_units)
     thresholds = dict(reg_thresholds)
     if args.thresholds:
         user_thresholds = load_json_object(args.thresholds, "E_THRESHOLDS_UNREADABLE", report)

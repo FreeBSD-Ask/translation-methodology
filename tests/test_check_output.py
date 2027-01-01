@@ -187,15 +187,37 @@ class CheckOutputTest(unittest.TestCase):
             self.assertGreaterEqual(data["data"]["files"][0]["metrics"]["yige"], 1)
             self.assertIn("punct.quote.curly", [x.get("rule") for x in data["errors"]])
 
-    def test_dash_density_default_threshold_is_info_only(self):
+    def test_dash_density_hard_error_over_limit(self):
         with tempfile.TemporaryDirectory() as d:
-            para = "天地玄黄宇宙洪荒——日月盈昃辰宿列张——寒来暑往秋收冬藏——闰余成岁律吕调阳——云腾致雨露结为霜。"
+            para = "天地玄黄宇宙洪荒——日月盈昃辰宿列张。" * 35
             p = w(Path(d) / "a.md", "# T\n\n" + para + "\n")
+            code, out = self.run_cli("--no-lexicon", "--json", str(p))
+            self.assertEqual(code, 1, out)
+            data = json.loads(out)
+            hits = [x for x in data["errors"] if x["code"] == "E_DASH_DENSITY"]
+            self.assertTrue(hits, data["errors"])
+            self.assertEqual(hits[0].get("rule"), "punct.dash.density")
+
+    def test_yige_density_hard_error_over_limit(self):
+        with tempfile.TemporaryDirectory() as d:
+            para = "这是一个例子。" * 90
+            p = w(Path(d) / "a.md", "# T\n\n" + para + "\n")
+            code, out = self.run_cli("--no-lexicon", "--json", str(p))
+            self.assertEqual(code, 1, out)
+            data = json.loads(out)
+            hits = [x for x in data["errors"] if x["code"] == "E_YIGE_DENSITY"]
+            self.assertTrue(hits, data["errors"])
+            self.assertEqual(hits[0].get("rule"), "style.yige")
+
+    def test_density_gate_ignores_short_text_below_min_units(self):
+        with tempfile.TemporaryDirectory() as d:
+            p = w(Path(d) / "a.md", "# T\n\n天地玄黄——宇宙洪荒，这是一个例子。\n")
             code, out = self.run_cli("--no-lexicon", "--json", str(p))
             self.assertEqual(code, 0, out)
             data = json.loads(out)
-            hits = [x for x in data["infos"] if x["code"] == "I_THRESHOLD"]
-            self.assertTrue(any(x.get("rule") == "punct.dash.density" for x in hits), data["infos"])
+            codes = [x["code"] for x in data["errors"]]
+            self.assertNotIn("E_DASH_DENSITY", codes)
+            self.assertNotIn("E_YIGE_DENSITY", codes)
 
 
 if __name__ == "__main__":
