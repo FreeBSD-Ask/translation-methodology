@@ -180,7 +180,7 @@
    },
    "axis": "D-11",
    "error_dim": "Style",
-   "source": "GB/T 15834-2011 4.10；references/06-quality/02-metrics-and-thresholds.md M-34；SEP-CN specs/015、specs/064；SEP-CN specs/093–095",
+   "source": "GB/T 15834-2011 4.10；references/06-quality/02-metrics-and-thresholds.md M-34；SEP-CN specs/015、specs/064；SEP-CN specs/093–094、specs/096",
    "chapter": "references/06-quality/02-metrics-and-thresholds.md",
    "notes": "独立于 AI 味检测的硬限制：超过 6/千 units 判 E_DASH_DENSITY；语义修复仍须回源整句重译，禁机械替换"
   },
@@ -979,7 +979,7 @@
    },
    "axis": "D-7",
    "error_dim": "Style",
-   "source": "references/04-standards/01-grammar-and-syntax.md §7.1；references/04-standards/07-deeuropeanization-axis.md D-7；SEP-CN rules/02（仿破折号限制）；references/06-quality/02-metrics-and-thresholds.md M-42；SEP-CN specs/093–095",
+   "source": "references/04-standards/01-grammar-and-syntax.md §7.1；references/04-standards/07-deeuropeanization-axis.md D-7；SEP-CN rules/02（仿破折号限制）；references/06-quality/02-metrics-and-thresholds.md M-42；SEP-CN specs/093–094、specs/096",
    "chapter": "references/06-quality/02-metrics-and-thresholds.md",
    "notes": "独立于 AI 味检测的硬限制：超过 6/千 units 判 E_YIGE_DENSITY；泛指填充“一个”须语义改写，真实数量、同一性与习语保留"
   },

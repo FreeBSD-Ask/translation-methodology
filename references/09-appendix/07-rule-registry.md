@@ -75,7 +75,7 @@
 * `06-quality/02-metrics-and-thresholds.md` M-34：指标与阈值 → 引用 `punct.dash.density`。
 * `assets/prompts/03-step2-language-optimization.md`：提示词“破折号降频”→ 引用 `punct.dash.function` 与 `punct.dash.repair`。
 * 检查器：`I_SINGLE_EM_DASH`、`E_DASH_DENSITY`、`E_YIGE_DENSITY`、`dash_per_1000`／`yige_per_1000` 指标。
-* 宿主 SEP-CN：`rules/02-style.md` 破折号节制与修复方式、`specs/015` 复核口径；宿主 `sep check density` 已升级为独立硬门并接入门禁矩阵（specs/095）；修复仍须回源整句重译，禁机械替换。
+* 宿主 SEP-CN：`rules/02-style.md` 破折号节制与修复方式、`specs/015` 复核口径；宿主 `sep check density` 已升级为独立硬门并接入门禁矩阵（specs/096）；修复仍须回源整句重译，禁机械替换。
 
 ## 6 与开源项目的对照借鉴
 
@@ -100,7 +100,7 @@
 | `punct.ellipsis.with-deng` | punct | 省略号不与“等／等等”连用 | warn | warn | `W_ELLIPSIS_WITH_DENG` | — | — | GB/T 15834-2011 A.9.2；references/04-standards/05-punctuation-numbers-units.md §6 |
 | `punct.dash.form` | punct | 破折号形式与占位（—— 两个 U+2014） | warn | info | `I_SINGLE_EM_DASH` | — | D-11 | GB/T 15834-2011 4.10.2、5.1.4；references/04-standards/05-punctuation-numbers-units.md §7.1、§14 |
 | `punct.dash.function` | punct | 破折号功能节制（只作插入、转折、解释；语义判定） | semantic | none | 人审／语义 | — | D-11 | GB/T 15834-2011 4.10.3、B.1.7；references/04-standards/05-punctuation-numbers-units.md §7.1；references/04-standards/07-deeuropeanization-axis.md §4 D-11；SEP-CN rules/02（ADR-0033） |
-| `punct.dash.density` | punct | 破折号密度（每千 N 单位；独立硬上限） | density | error | `E_DASH_DENSITY`；指标 `dash_per_1000` | 6.0 per_1000_N（用户 2027-01-01 裁定：按既有 6/千字（SEP-CN specs/015 per_1k ≥ 6/千字复核口径）设独立硬上限） | D-11 | GB/T 15834-2011 4.10；references/06-quality/02-metrics-and-thresholds.md M-34；SEP-CN specs/015、specs/064；SEP-CN specs/093–095 |
+| `punct.dash.density` | punct | 破折号密度（每千 N 单位；独立硬上限） | density | error | `E_DASH_DENSITY`；指标 `dash_per_1000` | 6.0 per_1000_N（用户 2027-01-01 裁定：按既有 6/千字（SEP-CN specs/015 per_1k ≥ 6/千字复核口径）设独立硬上限） | D-11 | GB/T 15834-2011 4.10；references/06-quality/02-metrics-and-thresholds.md M-34；SEP-CN specs/015、specs/064；SEP-CN specs/093–094、specs/096 |
 | `punct.dash.repair` | punct | 破折号滥用修复（回源整句重译，禁机械替换） | process | none | 人审／语义 | — | D-11 | references/04-standards/05-punctuation-numbers-units.md §7.1；SEP-CN rules/02、ADR-0033/0039/0048 |
 | `punct.connector.tilde` | punct | 数值范围用浪纹线／一字线，不用半角 ~ | warn | warn | `W_RANGE_TILDE` | — | — | GB/T 15834-2011 4.13.3.2；references/04-standards/05-punctuation-numbers-units.md §7.4 |
 | `punct.connector.en-dash` | punct | 中文旁不用 en dash（–） | warn | warn | `W_EN_DASH`、`I_RANGE_EN_DASH` | — | — | GB/T 15834-2011 4.13；references/04-standards/05-punctuation-numbers-units.md §7 |
@@ -143,7 +143,7 @@
 | `lang.passive` | language | “被”字密度 | density | info | 指标 `bei_per_1000` | — | D-2 | references/04-standards/01-grammar-and-syntax.md §5；references/04-standards/07-deeuropeanization-axis.md D-2 |
 | `lang.weak-verb` | language | 弱动词＋抽象名词密度（进行／作出／加以／予以） | density | info | 指标 `weak_verb_per_1000` | — | D-3 | references/04-standards/01-grammar-and-syntax.md §6；references/04-standards/07-deeuropeanization-axis.md D-3 |
 | `lang.adversative` | language | 转折连词密度 | density | info | 指标 `adversative_per_1000` | — | — | 证据登记册 Kong 与 Macken 2025（机译转折连词约为原创两倍） |
-| `style.yige` | language | 量词“一个”密度（每千 N 单位；独立硬上限） | density | error | `E_YIGE_DENSITY`；指标 `yige_per_1000` | 6.0 per_1000_N（用户 2027-01-01 裁定：6.0/千 units 为独立硬上限（与破折号同值）） | D-7 | references/04-standards/01-grammar-and-syntax.md §7.1；references/04-standards/07-deeuropeanization-axis.md D-7；SEP-CN rules/02（仿破折号限制）；references/06-quality/02-metrics-and-thresholds.md M-42；SEP-CN specs/093–095 |
+| `style.yige` | language | 量词“一个”密度（每千 N 单位；独立硬上限） | density | error | `E_YIGE_DENSITY`；指标 `yige_per_1000` | 6.0 per_1000_N（用户 2027-01-01 裁定：6.0/千 units 为独立硬上限（与破折号同值）） | D-7 | references/04-standards/01-grammar-and-syntax.md §7.1；references/04-standards/07-deeuropeanization-axis.md D-7；SEP-CN rules/02（仿破折号限制）；references/06-quality/02-metrics-and-thresholds.md M-42；SEP-CN specs/093–094、specs/096 |
 | `style.ai-flavor.lexicon` | ai-flavor | AI 腔词表命中（提示级） | warn | info | `I_AI_FLAVOR`；词表 `ai-flavor-zh.tsv` | — | D-12 | references/06-quality/02-metrics-and-thresholds.md M-35；assets/lexicon/ai-flavor-zh.tsv（未校准） |
 | `style.ai-flavor.density` | ai-flavor | AI 腔套话密度（每千 N 单位） | density | info | 指标 `ai_hits_per_1000` | — | D-12 | references/06-quality/02-metrics-and-thresholds.md M-35 |
 | `style.ai-flavor.semantic` | ai-flavor | AI 腔与套话（语义判定：增译、空洞拔高、模糊归因、公式化排比） | semantic | none | 人审／语义 | — | D-12 | references/04-standards/07-deeuropeanization-axis.md §4 D-12；references/07-tooling/01-ai-and-machine-translation.md §6 |
